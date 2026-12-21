@@ -183,7 +183,7 @@ be swapped for them.
 |---|---|---|---|---|---|
 | running: the mission is executing | `--flight` / `--s-run` | `#E8AE57` | `#36322D` | `#8F5C10` | `#F9EDD8` |
 | holds the screen / the bench: running *and* holding the one exclusive resource | `--s-bridge` | `#BDA2E4` | `#2E3049` | `#6B4795` | `#ECE4F6` |
-| next: queued, with its rank | `--idle` / `--s-next` | `#79B4E0` | `#203348` | `#1A5384` | `#DDE9F3` |
+| next: queued, with its rank | `--idle` / `--s-next` | `#99941F` (olive) | `#222925` | `#1A5384` | `#DDE9F3` |
 | for you: nothing moves without your decision | `--owed` / `--s-you` | `#F3EDE2` (the ink) | `#393E48` | `#0B1526` (the ink) | `#E4DFD3` |
 | landed: merged, or ruled | `--landed` / `--s-done` | `#78C48C` | `#203637` | `#1C6640` | `#DCEBE1` |
 | broken: something must be repaired before anything moves again | `--broken` / `--s-broken` | `#EC8A79` | `#372B33` | `#9C3223` | `#F8E1DC` |
@@ -209,16 +209,28 @@ owed. The ink is still no machine state's hue: the guard keeps it at least
 0.08 OKLab from each of them. The boards and the shipped reader keep the
 ivory.
 
-**In the Studio, *next* is olive** (the Product Owner, 27 November 2026).
-The Studio's `--s-queued` is `#99941F` on the tint `#222925`, not the
-board's blue. Beside the Code ink and the teal accent, a light-blue *next*
-read as « waiting for your answer »: « Bleu clair n'est pas la couleur de
-"attend une réponse" ? ». The olive reads 5.75 : 1 on the Code ground,
-5.01 : 1 on Code's `--strip`, 5.91 : 1 on the plum ground, 5.04 : 1 on
-Work's `--strip` and 4.68 : 1 on its own tint. That tint is the one the
-Studio chose, not the twenty-percent mix above. The boards and the shipped
-reader keep the blue `#79B4E0` on `#203348`; moving them to the olive is a
-change of its own, made here first, with their images re-rendered.
+***Next* is olive, in the Studio and in the kit** (the Product Owner,
+27 November 2026 for the Studio; the kit followed on 21 December 2026).
+*Next* is `#99941F` on the tint `#222925`, the Studio's `--s-queued`: on
+the boards, the shipped reader and its template, the desk and gate
+demonstrations, the site's *Where this is going* line, and the board and
+desk images. It was the reference board's blue `#79B4E0` on `#203348`.
+Beside the Code ink and the teal accent, a light-blue *next* read as
+« waiting for your answer »: « Bleu clair n'est pas la couleur de
+"attend une réponse" ? ». The olive reads 5.75 : 1 on the navy ground and
+on the Code ground, 5.85 : 1 on `--surface`, 5.01 : 1 on `--surface-2` and
+on Code's `--strip`, 5.91 : 1 on the plum ground, 5.04 : 1 on Work's
+`--strip`, 4.68 : 1 on its own tint, and 5.22 : 1 on the gate's badge; a
+filled *next* badge or button sets the navy ground on the olive at
+5.75 : 1.
+
+**The olive tint is an exception to the twenty-percent rule.** The rule
+would give `#272D21`; *next* keeps the Studio's `#222925`, so the Studio
+and the kit show one *next*. The rule stays for every other state.
+
+**The template's light theme keeps its blue** `#1A5384` on `#DDE9F3` for
+now: the dark olive reads 2.73 : 1 on the ivory ground and 3.18 : 1 on
+white, so a light olive is a colour of its own, still to be ruled.
 
 **Red means broken, and nothing else.** Red is what a reader feels as
 "something went wrong", so no state that means "your turn" may use it.
