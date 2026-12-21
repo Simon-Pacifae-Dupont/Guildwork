@@ -77,9 +77,9 @@
         iss:   { icon: 'doc',    kind: 'control', k: 'source of truth',    t: 'Issue = contract',     s: 'goal · scope · stops\nauthority, seat, model\ntitle #N first', tick: true },
         lnch:  { icon: 'shield', kind: 'control', k: 'before any session', t: 'Launcher · 10 checks', s: '7 stable, from the contract\n+ 3 hardened by use\nrefuses by name', tag: '7 + 3', tick: true },
         wt:    { icon: 'branch', kind: 'control', k: 'isolated workspace', t: 'Worktree',             s: 'one branch · one writer\nguild-hi at entry\nthe contract travels in', tick: true },
-        seats: { icon: 'bot',    kind: 'control', k: 'real execution',     t: 'Executing seats',      s: 'Claude Code · Grok Build\nCodex CLI\nmodel + effort enforced' },
+        seats: { icon: 'bot',    kind: 'control', k: 'real execution',     t: 'Executing seats',      s: 'Claude Code · Codex CLI\nmodel + effort enforced\n200 k context, then slices' },
         pr:    { icon: 'merge',  kind: 'control', k: 'delivery surface',   t: 'Pull request',         s: 'delivers mission #N\nwhat actually ran\nand the evidence', tick: true },
-        wit:   { icon: 'eye',    kind: 'control', k: 'independent read',   t: 'Witness',              s: 'not the author\nreads the delivery\nagainst the repository', tick: true },
+        wit:   { icon: 'eye',    kind: 'control', k: 'independent read',   t: 'Witnesses, never the author', s: 'contract: a cold read\nbefore it is armed\ninterface PR: a second read', tick: true },
         gate:  { icon: 'door',   kind: 'human',   k: 'human authority',    t: 'Gate',                 s: 'the Product Owner, or\na standing delegation,\ndecides from the witness', tick: true },
         main:  { icon: 'branch', kind: 'landed',  k: 'durable outcome',    t: 'main',                 s: 'merged\nand nothing\nweaker', tag: 'landed' },
         bye:   { icon: 'bye',    kind: 'control', k: 'one exit command',   t: 'guild-bye',            s: '0 durable · 3 incomplete\n2 fatal\nnever rerun exit 3' },
@@ -87,11 +87,11 @@
         close: { icon: 'broom',  kind: 'control', k: 'after the merge',    t: 'Closeout tool',        s: 'five checks, regenerable\ncloses contracts\nfrom the delivery', tick: true },
         reg:   { icon: 'book',   kind: 'signal',  k: 'learning loop',      t: 'Findings register',    s: 'every mismatch has\nan owner: ruled,\nconverted or declined' },
         event: { icon: 'inbox',  kind: 'watcher', k: 'authorised signal',  t: 'GitHub event',         s: 'a route label is applied\nor the host produces\na new measured reading' },
-        watch: { icon: 'pulse',  kind: 'watcher', k: 'deterministic',      t: 'Watcher',              s: 'polls every two minutes\nsees · dedupes · records\nstarts no model', tag: 'live' },
+        watch: { icon: 'pulse',  kind: 'watcher', k: 'deterministic',      t: 'Watcher',              s: 'polls · dedupes · records\nstarts no model\nlaunches up to the ceiling\nset in the profile', tag: 'live' },
         read:  { icon: 'eye',    kind: 'watcher', k: 'current output',     t: 'Fresh board reading',  s: 'the latest host state\ntime of the reading\nprojection, never truth', tag: 'live' },
         dispatch: { icon: 'send', kind: 'watcher', k: 'armed · deterministic', t: 'Receive · deliver · wake', s: 'accept the armed mission event · send the canonical contract · launch the named seat\nwake the architect when the mission returns · zero model call when nothing changed', tag: 'live' },
         ask:   { icon: 'doc',  kind: 'control', k: 'what calls for it',  t: 'A contested ruling',        s: 'a ruling under dispute\na design to validate\na figure nobody measured' },
-        rev:   { icon: 'bot',  kind: 'control', k: 'outside review',     t: 'Consultant with no surface', s: 'GPT · Grok, outside the tree\nstarts nothing, merges nothing\nhence a neutral read', tag: 'neutral' },
+        rev:   { icon: 'bot',  kind: 'control', k: 'outside review',     t: 'Consultant, no surface', s: 'Codex: a blind second read\nwhen its quota allows\nGrok: in audits\nstarts or merges nothing', tag: 'neutral' },
         opin:  { icon: 'book', kind: 'control', k: 'what it produces',   t: 'An opinion, not a decision', s: 'a finding in the register\nthe gate stays human\nan opinion merges nothing' }
       },
       pills: {
@@ -117,9 +117,9 @@
         iss:   { icon: 'doc',    kind: 'control', k: 'source de vérité',    t: 'Issue = contrat',       s: 'but · portée · arrêts\nautorité, siège, modèle\ntitre #N en tête', tick: true },
         lnch:  { icon: 'shield', kind: 'control', k: 'avant toute session', t: 'Lanceur · 10 contrôles', s: '7 stables, du contrat\n+ 3 durcis par l’usage\nrefuse en nommant', tag: '7 + 3', tick: true },
         wt:    { icon: 'branch', kind: 'control', k: 'espace isolé',        t: 'Worktree',              s: 'une branche · un scribe\nguild-hi à l’entrée\nle contrat voyage avec', tick: true },
-        seats: { icon: 'bot',    kind: 'control', k: 'exécution réelle',    t: 'Sièges d’exécution',    s: 'Claude Code · Grok Build\nCodex CLI\nmodèle + effort imposés' },
+        seats: { icon: 'bot',    kind: 'control', k: 'exécution réelle',    t: 'Sièges d’exécution',    s: 'Claude Code · Codex CLI\nmodèle + effort imposés\ncontexte 200 k, en tranches' },
         pr:    { icon: 'merge',  kind: 'control', k: 'surface de livraison', t: 'Pull request',         s: 'livre la mission #N\nce qui a vraiment tourné\net les preuves', tick: true },
-        wit:   { icon: 'eye',    kind: 'control', k: 'lecture indépendante', t: 'Témoin',               s: 'pas l’auteur\nlit la livraison\ncontre le dépôt', tick: true },
+        wit:   { icon: 'eye',    kind: 'control', k: 'lecture indépendante', t: 'Témoins, jamais l’auteur', s: 'contrat : lecture à froid\navant d’être armé\nPR d’interface : 2e lecture', tick: true },
         gate:  { icon: 'door',   kind: 'human',   k: 'autorité humaine',    t: 'Porte',                 s: 'le Product Owner ou\nsa délégation écrite\ndécide sur le témoin', tick: true },
         main:  { icon: 'branch', kind: 'landed',  k: 'résultat durable',    t: 'main',                  s: 'fusionné\net rien\nde plus faible', tag: 'intégré' },
         bye:   { icon: 'bye',    kind: 'control', k: 'une commande de sortie', t: 'guild-bye',          s: '0 durable · 3 incomplet\n2 fatal\njamais relancer l’exit 3' },
@@ -127,11 +127,11 @@
         close: { icon: 'broom',  kind: 'control', k: 'après la fusion',     t: 'Outil de clôture',      s: 'cinq contrôles\nclôt les contrats\ndepuis la livraison', tick: true },
         reg:   { icon: 'book',   kind: 'signal',  k: 'boucle d’apprentissage', t: 'Registre de constats', s: 'chaque écart a un\npropriétaire : arbitré,\ntransformé ou refusé' },
         event: { icon: 'inbox',  kind: 'watcher', k: 'signal autorisé',     t: 'Événement GitHub',      s: 'une étiquette de route\nou une nouvelle mesure\nde l’hôte' },
-        watch: { icon: 'pulse',  kind: 'watcher', k: 'déterministe',        t: 'Watcher',               s: 'toutes les deux minutes\nvoit, déduplique, note\nne démarre aucun modèle', tag: 'actif' },
+        watch: { icon: 'pulse',  kind: 'watcher', k: 'déterministe',        t: 'Watcher',               s: 'sonde · déduplique · note\nne démarre aucun modèle\nlance jusqu’au plafond\nfixé dans le profil', tag: 'actif' },
         read:  { icon: 'eye',    kind: 'watcher', k: 'sortie actuelle',     t: 'Lecture fraîche du tableau', s: 'dernier état de l’hôte\nl’heure de la lecture\nprojection, pas vérité', tag: 'actif' },
         dispatch: { icon: 'send', kind: 'watcher', k: 'armé · déterministe', t: 'Recevoir · transmettre · réveiller', s: 'recevoir l’événement armé · transmettre le contrat canonique · lancer le siège nommé\nréveiller l’architecte au retour de la mission · zéro appel IA si rien ne change', tag: 'actif' },
         ask:   { icon: 'doc',  kind: 'control', k: 'ce qui déclenche',   t: 'Un arbitrage contesté',   s: 'un arbitrage discuté\nune conception à valider\nun chiffre non mesuré' },
-        rev:   { icon: 'bot',  kind: 'control', k: 'relecture externe',  t: 'Consultant sans surface',  s: 'GPT · Grok, hors de l’arbre\nne lance ni ne fusionne\nd’où l’avis neutre', tag: 'neutre' },
+        rev:   { icon: 'bot',  kind: 'control', k: 'relecture externe',  t: 'Consultant sans surface',  s: 'Codex : 2e avis à l’aveugle\nsi son quota le permet\nGrok : en audits\nne lance ni ne fusionne', tag: 'neutre' },
         opin:  { icon: 'book', kind: 'control', k: 'ce que ça produit',  t: 'Un avis, pas une décision', s: 'un constat au registre\nla porte reste humaine\nun avis ne fusionne rien' }
       },
       pills: {
@@ -312,11 +312,16 @@
       cv.appendChild(e);
     }
 
+    // what is placed from the width of its own text, re-placed once the web fonts have arrived
+    const measured = [];
+
     // a lane label that must sit between two wires is centred between them once its width is known
     LANE.forEach((L, i) => {
       if (!L.centerOn) return;
       const mid = L.centerOn.map(id => box[id].x + box[id].w / 2).reduce((a, b) => a + b) / L.centerOn.length;
-      laneSpans[i].style.left = (mid - 34 - laneSpans[i].offsetWidth / 2) + 'px';
+      const centre = () => { laneSpans[i].style.left = (mid - 34 - laneSpans[i].offsetWidth / 2) + 'px'; };
+      centre();
+      measured.push(centre);
     });
 
     // refusal notes, hung from their card on a dashed red thread
@@ -342,13 +347,22 @@
       : side === 'b' ? [b.x + b.w * (f ?? 0.5), b.y + b.h] : [b.x + b.w * (f ?? 0.5), b.y];
     // the point an arrow ends at, GAP outside the side it points at
     const into = (p, side) => side === 'r' ? [p[0] + GAP, p[1]] : side === 'l' ? [p[0] - GAP, p[1]] : side === 'b' ? [p[0], p[1] + GAP] : [p[0], p[1] - GAP];
+    // a label's frame is measured from its text, and measured again once the web
+    // fonts have arrived: measured on the fallback font, the frame came out
+    // narrower than the word and the text touched both of its edges
     const labelAt = (x, y, text, ed) => {
       const t = el('text', { class: 'wlab', x, y, 'text-anchor': 'middle' }, svg);
       t.textContent = text;
-      const bb = t.getBBox();
-      const bg = el('rect', { x: bb.x - 7, y: bb.y - 3, width: bb.width + 14, height: bb.height + 6, rx: 5, class: 'wlab-bg' });
+      const bg = el('rect', { rx: 5, class: 'wlab-bg' });
       svg.insertBefore(bg, t);
       bg.dataset.a = ed.a; bg.dataset.b = ed.b; t.dataset.a = ed.a; t.dataset.b = ed.b;
+      const size = () => {
+        const bb = t.getBBox();
+        bg.setAttribute('x', bb.x - 7); bg.setAttribute('y', bb.y - 3);
+        bg.setAttribute('width', bb.width + 14); bg.setAttribute('height', bb.height + 6);
+      };
+      size();
+      measured.push(size);
     };
     edges(T.labels).forEach(ed => {
       const a = box[ed.a], b = box[ed.b];
@@ -379,6 +393,12 @@
     });
 
     packets(svg, wireOf);
+
+    if (document.fonts) {
+      const remeasure = () => measured.forEach(f => f());
+      document.fonts.ready.then(remeasure);
+      document.fonts.addEventListener('loadingdone', remeasure);
+    }
 
     // focus: a card lights its wires and its neighbours
     const related = id => {
