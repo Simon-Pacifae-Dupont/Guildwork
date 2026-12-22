@@ -74,7 +74,8 @@
   .piece{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
   .piece svg{width:min(220px,44vw);height:auto;overflow:visible}
   .piece .t{fill:var(--ink);opacity:0;transform:translateY(-18px);transform-box:fill-box;animation:piece-in .55s cubic-bezier(.2,.8,.2,1) var(--d) forwards}
-  .piece .slot{fill:none;stroke:var(--amber);stroke-width:3;stroke-dasharray:9 7;opacity:0;animation:piece-slot 1.8s ease-in-out 1.2s infinite}
+  /* the empty slot: its outer edge is the amber piece's own; from the middle of a side, three periods a side, so each corner is one dash folded in two */
+  .piece .slot{fill:none;stroke:var(--amber);stroke-width:3;stroke-dasharray:13.6 10.733;stroke-dashoffset:18.967;opacity:0;animation:piece-slot 1.8s ease-in-out 1.2s infinite}
   .piece .gold{fill:var(--amber);opacity:0;transform:scale(.5);transform-box:fill-box;transform-origin:center}
   .piece.done .slot{animation:none;opacity:0}
   .piece.done .gold{animation:piece-land .45s cubic-bezier(.2,.9,.3,1.25) forwards}
@@ -93,8 +94,8 @@
   nav a{white-space:nowrap}
   nav a{color:var(--ink-2);text-decoration:none}
   nav a:hover{color:var(--ink)}
-  /* one word per section (October 2026): the widest bar, the « avec code » track with the brand, the languages and GitHub, needs 870px of window at 13 px with 28px targets; below 880px the menu carries it */
-  @media (max-width:879px){nav{display:none}}
+  /* one word per section (October 2026), and the two-part switch before them (December 2026): below 980px the menu carries them */
+  @media (max-width:979px){nav{display:none}}
   .bar-end{display:flex;align-items:center;gap:11px;flex:none}
   .lang{display:flex;border:1px solid var(--edge);border-radius:7px;overflow:hidden;
     font-family:"IBM Plex Mono",monospace;font-size:var(--fs-xs);letter-spacing:.06em}
@@ -334,7 +335,7 @@
   /* ---- mobile navigation ---- */
   .burger{display:none}
   nav.menu{display:none}
-  @media (max-width:879px){
+  @media (max-width:979px){
     .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:4.5px;
       width:42px;height:36px;padding:0 9px;border:1px solid var(--edge);border-radius:7px;
       background:transparent;cursor:pointer;flex:none}
@@ -352,7 +353,6 @@
     nav.menu a{padding:12px 0;font-family:"IBM Plex Mono",monospace;font-size:var(--fs-sm);
       color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--edge-2)}
     nav.menu a:last-child{border-bottom:0}
-    nav.menu a.switch{color:var(--amber-2)}
     nav.menu a.gh{color:var(--ink)}
   }
 
@@ -445,44 +445,21 @@ svg.tl .tk,svg.tl .mk,svg.tl .lb{font-size:calc(var(--fs-xs) * var(--tl-k,1))}
   .proof .fig{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 96,"SOFT" 40;font-weight:600;font-size:44px;line-height:1;color:var(--amber);letter-spacing:-.02em;white-space:nowrap}
   .proof .fig small{display:block;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:var(--fs-xs);color:var(--ink-2);font-weight:400;letter-spacing:0;margin-top:6px}
 
-  /* ---- the two doors ---- */
+  /* ---- the hero ---- */
   .wrap.hero{padding-block:72px 40px}
   .wrap.hero .cta{margin-top:30px}
   .wrap.hero .note{margin-top:18px}
-  .wrap.hero .eyebrow,.doors .eyebrow{max-width:none}
-  section.wrap.doors{padding-block:0 72px;scroll-margin-top:72px}
-  .doors .eyebrow{margin-bottom:18px}
-  .door-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
-  .door{display:flex;flex-direction:column;gap:10px;border:1px solid var(--edge);border-radius:12px;padding:28px 26px 24px;
-    background:var(--card);box-shadow:var(--shadow);color:inherit;text-decoration:none;position:relative;transition:border-color .16s,transform .16s}
-  .door:hover{border-color:#4E5F80;transform:translateY(-2px)}
-  .door[aria-pressed="true"]{border-color:var(--amber);background:var(--card-lead);box-shadow:var(--shadow-lift)}
-  .door .tag{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0}
-  .door[aria-pressed="true"] .tag{color:var(--amber)}
-  .door h3{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 40;font-weight:600;
-    font-size:var(--fs-xl);line-height:1.2;letter-spacing:-.015em;margin:0}
-  .door p{font-size:var(--fs-prose-2);color:var(--ink-2);margin:0;max-width:none}
-  .door .go{margin-top:auto;padding-top:16px;font-size:var(--fs-sm);font-weight:600;color:var(--amber-2)}
-  .door .go::after{content:attr(data-off)}
-  .door[aria-pressed="true"] .go{color:var(--ink-2);font-weight:500}
-  .door[aria-pressed="true"] .go::before{content:"\25CF  ";color:var(--amber)}
-  .door[aria-pressed="true"] .go::after{content:attr(data-on)}
-  /* the two tracks: one shows at a time once the script has run */
-  .track{scroll-margin-top:72px}
-  html[data-track="code"] [data-track="nocode"],html[data-track="nocode"] [data-track="code"]{display:none!important}
-  nav a.switch{color:var(--amber-2)}
+  .wrap.hero .eyebrow{max-width:none}
 
   /* ---- mobile: the page breathes on a large screen, it should not sprawl on a small one ---- */
   @media (max-width:720px){
     section.wrap{padding-block:48px}
     .contact{padding-block:56px}
     .wrap.hero{padding-block:44px 30px}
-    section.wrap.doors{padding-block:0 48px}
     h2{margin-bottom:16px}
     .failures,.canvas-frame,.board-frame,.tl-wrap,.term,.figs,.docs,.offers,.vs,.scenes,.qs,.feat,.proof,.readings{margin-top:24px}
     .scene h3 + p{margin-bottom:24px}
     .sober{margin-top:24px}
-    .door-grid{gap:14px}
     footer{padding-block:26px 40px}
   }
 
@@ -501,8 +478,7 @@ svg.tl .tk,svg.tl .mk,svg.tl .lb{font-size:calc(var(--fs-xs) * var(--tl-k,1))}
   .i{width:var(--icon);height:var(--icon);flex:none;fill:none;stroke:currentColor;stroke-width:1.65;
     stroke-linecap:round;stroke-linejoin:round;position:relative;top:var(--icon-lift)}
   nav.menu a{display:flex;align-items:center;gap:11px}
-  .door .tag{display:flex;align-items:center;gap:8px}
-  .door .tag,.scene .n,.feat .n{--icon-lift:var(--icon-lift-caps)}
+  .scene .n,.feat .n{--icon-lift:var(--icon-lift-caps)}
   /* underlined links read lower: the rule sits under the baseline and pulls the eye down */
   .lines,nav.menu a.ic{--icon-lift:var(--icon-lift-underlined)}
   .scene .n,.feat .n{display:flex;align-items:center;gap:7px}
@@ -561,10 +537,6 @@ svg.tl .tk,svg.tl .mk,svg.tl .lb{font-size:calc(var(--fs-xs) * var(--tl-k,1))}
     .hero-figs>*:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
     .hero-figs>*:nth-child(n+3){border-top:1px solid var(--line)}
   }
-  .door{padding-block:28px 24px}
-  .door .tag{gap:10px}
-  .door .tag .i{width:30px;height:30px;padding:7px;border-radius:7px;background:var(--strip);stroke-width:1.6;flex:none}
-  .door[aria-pressed="true"] .tag .i{background:var(--amber);color:var(--ground)}
   main hr.rule{display:none}
   .sec-head{display:grid;gap:0 64px;align-items:start;margin-bottom:var(--gap-object)}
   .sec-head::before{content:"";width:9px;height:9px;background:var(--amber);margin-bottom:18px}
@@ -603,12 +575,18 @@ svg.tl .tk,svg.tl .mk,svg.tl .lb{font-size:calc(var(--fs-xs) * var(--tl-k,1))}
   @media (prefers-reduced-motion:reduce){.sec-head,.failures,.figs,.docs,.next,.nx,.offers,.qs,.feat,.scenes{animation:none}}
 </style>
 <script>
-/* pick the track before first paint, so a link to a section inside it can scroll to it */
-(function(){var h=location.hash.replace(/^#/,''),t=null;
+/* before first paint: the version the address names, or the one this visitor chose; otherwise none, and the page asks.
+   The first site stored « code » for every visitor, chosen or not: its old key counts only for « nocode ». */
+(function(){var root=document.documentElement,h=location.hash.replace(/^#/,''),t=null;
+root.dataset.js='';
 if(/^(no-code|sans-code|nocode|questions|situations|offres|offers)$/.test(h))t='nocode';
 else if(/^(code|problem|model|refusal|board|numbers|kit|work)$/.test(h))t='code';
-if(!t){try{t=localStorage.getItem('guildwork-track')}catch(e){}}
-document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
+if(!t){try{t=localStorage.getItem('guildwork-version')||(localStorage.getItem('guildwork-track')==='nocode'?'nocode':null)}catch(e){}}
+if(t==='code'||t==='nocode')root.dataset.track=t;
+/* if the script at the foot of the page did not run, nobody could open a version: show both, and let the doors be plain links */
+document.addEventListener('DOMContentLoaded',function(){if(root.dataset.js==='on')return;
+delete root.dataset.js;delete root.dataset.track;
+var c=document.getElementById('track-code'),n=document.getElementById('track-nocode');if(c)c.id='code';if(n)n.id='no-code';});})();
 </script>
 <style>
 @keyframes slot-pulse{0%,100%{opacity:.35}50%{opacity:1}}
@@ -620,16 +598,16 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
   .hero-top{grid-template-columns:minmax(0,1fr) 340px;column-gap:64px}
   .hero-top .eyebrow,.hero-top h1{grid-column:1/-1}
   .hero h1{margin-bottom:26px}
-  .hero-top h1 + .lede{grid-row:5;grid-column:1}.hero-top .lede + .lede{grid-row:6;grid-column:1}
-  .hero-top .try{grid-column:2;grid-row:5/span 4;margin-top:0;align-self:start}
-  .hero-top .cta{grid-column:1;grid-row:7;margin-top:26px}
-  .hero-top .note{grid-column:1;grid-row:8}
+  .hero-top .entry + .lede{grid-row:6;grid-column:1}.hero-top .lede + .lede{grid-row:7;grid-column:1}
+  .hero-top .try{grid-column:2;grid-row:6/span 4;margin-top:0;align-self:start}
+  .hero-top .cta{grid-column:1;grid-row:8;margin-top:26px}
+  .hero-top .note{grid-column:1;grid-row:9}
   .hero-top .try h2{font-size:var(--fs-xl)}
-  .figs-cap{grid-column:1/-1;grid-row:3;font-family:"IBM Plex Mono",monospace;font-size:var(--fs-xs);letter-spacing:.04em;color:var(--ink-2);margin:0 0 12px;max-width:none}
-  .hero-top .hero-figs{grid-column:1/-1;grid-row:4;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr);margin:0 0 40px}
+  .figs-cap{grid-column:1/-1;grid-row:4;font-family:"IBM Plex Mono",monospace;font-size:var(--fs-xs);letter-spacing:.04em;color:var(--ink-2);margin:0 0 12px;max-width:none}
+  .hero-top .hero-figs{grid-column:1/-1;grid-row:5;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr);margin:0 0 40px}
   .hero-top .hero-figs>*{padding-top:18px;padding-bottom:18px}
   .hero-figs .fig-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-    .mini .slot{fill:none;stroke:var(--amber);stroke-width:12;stroke-dasharray:22 16;animation:slot-pulse 1.6s ease-in-out 1.6s infinite}
+    .mini .slot{fill:none;stroke:var(--amber);stroke-width:8;stroke-dasharray:12.667 10;stroke-dashoffset:17.667;animation:slot-pulse 1.6s ease-in-out 1.6s infinite}
   .mini .gold{fill:var(--amber);opacity:0;transform-box:fill-box;transform-origin:center}
   .hero-top .hero-figs>.fig-you{border:1px dashed var(--amber);border-radius:12px;background:rgba(233,162,59,.07);
     padding:16px 18px;margin:-1px 0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
@@ -663,6 +641,83 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
   .contact .lines{grid-column:2;grid-row:1/span 2;align-self:center;gap:12px;padding-left:40px;border-left:1px solid var(--line)}
 }
 </style>
+<style>
+/* ---- the two entries, under the title (December 2026): one question, two tiles of one size ----
+   Nothing is chosen in advance. The head script sets data-js on <html>, and data-track once a version is known:
+   until then only what serves both versions shows; without the script both versions show, one after the other. */
+html[data-js]:not([data-track]) [data-track],
+html[data-track="code"] [data-track="nocode"],html[data-track="nocode"] [data-track="code"],
+html[data-track] [data-track-none],
+html:not([data-js]) nav [data-track],html:not([data-js]) .contact [data-track],html:not([data-js]) .burger{display:none!important}
+/* a version starts under the sticky bar, its band's edge behind the bar's own */
+.track{scroll-margin-top:67px}
+@media (max-width:979px){.track{scroll-margin-top:64px}}
+@media (max-width:640px){.track{scroll-margin-top:74px}}
+.track:focus{outline:none}
+.entry{margin:0 0 40px;scroll-margin-top:96px}
+.entry-q{margin:0 0 14px;max-width:none;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 40;font-weight:600;font-size:var(--fs-xl);line-height:1.2;color:var(--ink)}
+.entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:18px}
+.entry-door{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:18px;align-items:start;padding:22px 24px;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line-strong);border-radius:12px;transition:background-color .16s,border-color .16s}
+.entry-door:hover{text-decoration:none;background:var(--strip);border-color:#4E5F80}
+.entry-door:focus-visible{outline:2px solid var(--amber-2);outline-offset:-4px}
+.entry-door .i{width:44px;height:44px;padding:10px;border-radius:8px;background:var(--strip);stroke-width:1.6;color:var(--amber)}
+.entry-door b{display:block;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 40;font-weight:600;font-size:var(--fs-figure);line-height:1.15;letter-spacing:-.015em;margin:0 0 6px}
+.entry-door small{display:block;font-size:var(--fs-md);line-height:1.45;color:var(--ink-2);text-wrap:pretty}
+.entry-door .to{display:grid;place-items:center;align-self:center;font-size:var(--fs-sm);font-weight:600;color:var(--amber-2);white-space:nowrap}
+/* both states hold the same cell, so a choice never moves the text beside it */
+.entry-door .to>span{grid-area:1/1}
+.entry-door .here{visibility:hidden}
+/* the open version, from <html> and not from the button, so a returning visitor never sees it change */
+html[data-track="code"] .entry-door[data-go="code"],html[data-track="nocode"] .entry-door[data-go="nocode"]{background:var(--strip);border-color:var(--amber)}
+html[data-track="code"] [data-go="code"] .i,html[data-track="nocode"] [data-go="nocode"] .i{background:var(--amber);color:var(--ground)}
+html[data-track="code"] [data-go="code"] .see,html[data-track="nocode"] [data-go="nocode"] .see{visibility:hidden}
+html[data-track="code"] [data-go="code"] .here,html[data-track="nocode"] [data-go="nocode"] .here{visibility:visible}
+/* the menu's switch: the language switch's own form */
+.pick{display:flex;border:1px solid var(--line-strong);border-radius:7px;overflow:hidden;flex:none}
+nav:not(.menu){align-items:center}
+nav .pick a,nav:not(.menu) .pick a{padding:0 12px;min-height:30px;color:var(--ink-2)}
+nav .pick a+a{border-left:1px solid var(--line-strong)}
+nav .pick a:hover{color:var(--ink);background:var(--strip)}
+nav .pick a:focus-visible{outline-offset:-2px}
+html[data-track="code"] nav .pick [data-pick="code"],html[data-track="nocode"] nav .pick [data-pick="nocode"]{color:var(--ink);background:var(--strip)}
+nav.menu .pick{margin:12px 0}
+nav.menu .pick a{flex:1;min-height:44px;justify-content:center;border-bottom:0}
+/* the first screen's call is the choice: the fifth piece's button steps back until a version is open */
+html:not([data-track]) .fig-you .btn.primary{background:none;color:var(--ink);border-color:var(--line-strong)}
+html:not([data-track]) .fig-you .btn.primary:hover{background:var(--node);border-color:#4E5F80}
+@media (min-width:940px){
+  .hero h1{margin-bottom:32px}
+  .hero-top .entry{grid-column:1/-1;grid-row:3}
+}
+@media (max-width:939px){
+  .entry-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media (min-width:641px){
+  .entry-door .see{display:block;font-size:var(--fs-prose-2);padding:8px 14px;border:1px solid var(--line-amber);border-radius:7px}
+  .entry-door:hover .see{border-color:var(--amber)}
+}
+@media (max-width:640px){
+  .wrap.hero{padding-top:28px}
+  .hero .eyebrow{margin-bottom:14px}
+  .hero h1{margin-bottom:24px;font-size:clamp(36px,10.6vw,44px)}
+  .entry{margin-bottom:28px}
+  .entry-q{font-size:var(--fs-lg);margin-bottom:10px}
+  .entry-door{grid-template-columns:36px minmax(0,1fr) auto;column-gap:14px;padding:14px}
+  .entry-door .i{width:36px;height:36px;padding:8px}
+  .entry-door b{font-size:var(--fs-lg);margin-bottom:4px}
+  .entry-door small{font-size:var(--fs-sm)}
+  .entry-door .see span,.entry-door .to .here{display:none}
+}
+/* where « Des tâches de bureau » would take a second line, both titles step down: the texts start level */
+@media (min-width:940px) and (max-width:1019px){.entry-door b{font-size:var(--fs-xl)}}
+@media (max-width:359px){.entry-door b{font-size:var(--fs-md)}}
+/* before a choice, the two doors come back small, between the first screen and the contact */
+.entry.again{margin:8px auto 72px}
+html[data-track] .entry.again,html:not([data-js]) .entry.again{display:none}
+.entry.again .entry-door{align-items:center;padding:16px 20px}
+.entry.again .entry-door b{margin:0;font-size:var(--fs-xl)}
+@media (max-width:640px){.entry.again{margin:0 auto 48px}.entry.again .entry-door{padding:12px 14px}.entry.again .entry-door b{font-size:var(--fs-lg)}}
+</style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false"><defs>
@@ -675,7 +730,6 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5 12 4h8v8l-8.5 8.5Z"/><circle cx="16" cy="8" r="1.4"/></symbol>
 <symbol id="i-ask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.4"/><path d="M12 16.8h.01"/></symbol>
 <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M7 4h11a2 2 0 0 1 2 2v11"/></symbol>
-<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h13"/><path d="M13.5 5 17 8.5 13.5 12"/><path d="M20 15.5H7"/><path d="M10.5 12 7 15.5 10.5 19"/></symbol>
 <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 6 3.5 12l5 6"/><path d="M15.5 6l5 6-5 6"/></symbol>
 <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 21V5.5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 14 5.5V21"/><path d="M14 10h5a1 1 0 0 1 1 1v10"/><path d="M2.5 21h19"/><path d="M7 8h4M7 12h4M7 16h4"/></symbol>
 <symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 4.5v15"/><path d="M7.5 19.5h9"/><path d="M3.5 8.5h17"/><path d="M6.5 8.5 3.8 14a2.7 2.7 0 0 0 5.4 0Z"/><path d="M17.5 8.5 14.8 14a2.7 2.7 0 0 0 5.4 0Z"/></symbol>
@@ -694,6 +748,10 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
       <b>Guild<span>work</span></b>
     </a>
     <nav>
+      <div class="pick" role="group" aria-label="Your page">
+        <a href="#code" data-pick="code">Code</a>
+        <a href="#no-code" data-pick="nocode">Office</a>
+      </div>
       <a href="#problem" data-track="code">Problem</a>
       <a href="#model" data-track="code">Model</a>
       <a href="#numbers" data-track="code">Numbers</a>
@@ -704,8 +762,6 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
       <a href="#situations" data-track="nocode">Situations</a>
       <a href="#board-nocode" data-track="nocode">Board</a>
       <a href="#offres" data-track="nocode">Offers</a>
-      <a class="switch" href="#no-code" data-track="code">Without code →</a>
-      <a class="switch" href="#code" data-track="nocode">With code →</a>
     </nav>
     <div class="bar-end">
       <div class="lang">
@@ -718,6 +774,10 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
   </div>
 
   <nav class="menu" id="menu" hidden>
+    <div class="pick" role="group" aria-label="Your page">
+      <a href="#code" data-pick="code">Code</a>
+      <a href="#no-code" data-pick="nocode">Office</a>
+    </div>
     <a href="#problem" data-track="code"><svg class="i" aria-hidden="true"><use href="#i-warn"/></svg>Problem</a>
     <a href="#model" data-track="code"><svg class="i" aria-hidden="true"><use href="#i-flow"/></svg>Model</a>
     <a href="#refusal" data-track="code"><svg class="i" aria-hidden="true"><use href="#i-stop"/></svg>Refusal</a>
@@ -730,8 +790,6 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
     <a href="#situations" data-track="nocode"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>Situations</a>
     <a href="#board-nocode" data-track="nocode"><svg class="i" aria-hidden="true"><use href="#i-board"/></svg>Board</a>
     <a href="#offres" data-track="nocode"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Offers</a>
-    <a class="switch" href="#no-code" data-track="code"><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg>Without code →</a>
-    <a class="switch" href="#code" data-track="nocode"><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg>With code →</a>
     <p class="menu-h">Contact</p>
     <a class="ic cal" href="https://cal.com/simon-pacifae-dupont/30min"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H4a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3V2h-2v2H9V2H7zm12 6v11H5V8h14z"/></svg>Book the free 30-min call</a>
     <a class="ic" href="mailto:simon.pacifae.dupont@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.5L4.6 7H19.4L12 12.5zM4 9.2V17h16V9.2l-8 6-8-6z"/></svg>simon.pacifae.dupont@gmail.com</a>
@@ -746,6 +804,21 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
   <div class="hero-top"><div class="hero-copy">
   <p class="eyebrow">AI-agent orchestration · free kit (MIT) · hands-on help</p>
   <h1>Put AI agents to work <em>and keep the last word<span class="stop">.</span></em></h1>
+  <section class="entry" id="doors" aria-labelledby="entry-q">
+    <p class="entry-q" id="entry-q">What do you want to hand to AI?</p>
+    <div class="entry-grid">
+      <a class="entry-door" role="button" href="#code" data-go="code" aria-pressed="false">
+        <svg class="i" aria-hidden="true"><use href="#i-code"/></svg>
+        <span><b>Code</b><small>An app, a bug fix, a code review. Several agents on one project, without overwriting each other.</small></span>
+        <span class="to"><span class="see"><span>Open </span>→</span><span class="here">You are here</span></span>
+      </a>
+      <a class="entry-door" role="button" href="#no-code" data-go="nocode" aria-pressed="false">
+        <svg class="i" aria-hidden="true"><use href="#i-office"/></svg>
+        <span><b>Office tasks</b><small>A quote, a customer reply, a staff rota. The AI prepares, you say yes, it finishes.</small></span>
+        <span class="to"><span class="see"><span>Open </span>→</span><span class="here">You are here</span></span>
+      </a>
+    </div>
+  </section>
   <p class="lede"><strong>Guildwork is a discipline built one incident at a time, and upgraded by every new one.</strong> Your AI agents take the work that repeats, you keep only the decisions, and you know at any moment what they delivered, refused, or are waiting on you for. In a software team as much as in a law firm, an agency or a support desk.</p>
   <p class="lede">The kit is public and free. Installing it where you work is my job.</p>
   </div>
@@ -755,7 +828,7 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
     <div><span class="fig-top"><b>Witness</b><svg class="mini" viewBox="-6 -6 328 328" aria-hidden="true"><rect class="off" x="80" y="0" width="76" height="76"/><rect class="on" x="0" y="80" width="76" height="156" style="--d:0.55s"/><rect class="off" x="240" y="160" width="76" height="76"/><rect class="off" x="80" y="240" width="156" height="76"/><rect class="off" x="160" y="80" width="76" height="76"/></svg></span><span>while the work runs</span></div>
     <div><span class="fig-top"><b>Closeout</b><svg class="mini" viewBox="-6 -6 328 328" aria-hidden="true"><rect class="off" x="80" y="0" width="76" height="76"/><rect class="off" x="0" y="80" width="76" height="156"/><rect class="on" x="240" y="160" width="76" height="76" style="--d:0.85s"/><rect class="off" x="80" y="240" width="156" height="76"/><rect class="off" x="160" y="80" width="76" height="76"/></svg></span><span>after, every time</span></div>
     <div><span class="fig-top"><b>Refusal</b><svg class="mini" viewBox="-6 -6 328 328" aria-hidden="true"><rect class="off" x="80" y="0" width="76" height="76"/><rect class="off" x="0" y="80" width="76" height="156"/><rect class="off" x="240" y="160" width="76" height="76"/><rect class="on" x="80" y="240" width="156" height="76" style="--d:1.15s"/><rect class="off" x="160" y="80" width="76" height="76"/></svg></span><span>nothing starts unless it is in order</span></div>
-    <div class="fig-you" id="fig-you"><svg class="mini big" viewBox="-6 -6 328 328" aria-hidden="true"><rect class="on" x="80" y="0" width="76" height="76"/><rect class="on" x="0" y="80" width="76" height="156"/><rect class="on" x="240" y="160" width="76" height="76"/><rect class="on" x="80" y="240" width="156" height="76"/><rect class="slot" x="163" y="83" width="70" height="70"/><rect class="gold" x="160" y="80" width="76" height="76"/></svg><span class="you" data-done="You keep the last word.">The last one is yours.</span><button class="btn primary" type="button" id="you-go">Place the last piece</button><a class="more" href="demo/gate/">Play a whole day &rarr;</a></div>
+    <div class="fig-you" id="fig-you"><svg class="mini big" viewBox="-6 -6 328 328" aria-hidden="true"><rect class="on" x="80" y="0" width="76" height="76"/><rect class="on" x="0" y="80" width="76" height="156"/><rect class="on" x="240" y="160" width="76" height="76"/><rect class="on" x="80" y="240" width="156" height="76"/><path class="slot" d="M198 84H232V152H164V84Z"/><rect class="gold" x="160" y="80" width="76" height="76"/></svg><span class="you" data-done="You keep the last word.">The last one is yours.</span><button class="btn primary" type="button" id="you-go">Place the last piece</button><a class="more" href="demo/gate/">Play a whole day &rarr;</a></div>
   </div>
   <a class="try" href="demo/gate/">
     <p class="try-tag">Interactive demo · nothing to install</p>
@@ -773,7 +846,7 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
         <rect class="t" style="--d:0.35s" x="0" y="80" width="76" height="156"/>
         <rect class="t" style="--d:0.55s" x="240" y="160" width="76" height="76"/>
         <rect class="t" style="--d:0.75s" x="80" y="240" width="156" height="76"/>
-        <rect class="slot" x="163" y="83" width="70" height="70"/>
+        <path class="slot" d="M198 81.5H234.5V154.5H161.5V81.5Z"/>
         <rect class="gold" x="160" y="80" width="76" height="76"/>
     </svg>
     <figcaption>
@@ -791,27 +864,8 @@ document.documentElement.dataset.track=(t==='nocode')?'nocode':'code';})();
   </div>
 </div>
 
-<section id="doors" class="wrap doors" aria-label="Two doors, one model. Pick yours">
-  <p class="eyebrow">Two doors, one model. Pick yours</p>
-  <div class="door-grid">
-    <a class="door" role="button" href="#code" data-go="code" aria-pressed="false">
-      <p class="tag"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>You have code</p>
-      <h3>A team, one repository, agents crowding into it</h3>
-      <p>Claude Code, Codex CLI, Grok or others, on code that matters. The launcher that refuses, the witness, the closeout, the board, and thirty-eight days of measured numbers.</p>
-      <span class="go" data-off="Read this door →" data-on="You are reading this door"></span>
-    </a>
-    <a class="door" role="button" href="#no-code" data-go="nocode" aria-pressed="false">
-      <p class="tag"><svg class="i" aria-hidden="true"><use href="#i-office"/></svg>You have no code</p>
-      <h3>A company, its processes, and AIs already at work</h3>
-      <p>A law firm, an agency, a restaurant, a support desk. What you could already hand to an AI, what it would give you back in hours, and the first process under contract within a week.</p>
-      <span class="go" data-off="Read this door →" data-on="You are reading this door"></span>
-    </a>
-  </div>
-</section>
-
-<hr class="rule">
-
-<div class="track" id="track-code" data-track="code">
+<noscript><span class="track" id="code"></span></noscript>
+<div class="track" id="track-code" data-track="code" role="region" aria-label="Code" tabindex="-1">
 <hr class="rule">
 
 <section class="wrap track-intro" aria-label="The discipline in production">
@@ -1124,7 +1178,7 @@ Mission #118: #118 Dashboard tiles keep their last reading while the device brid
   <h2>What adopting it looks like with help</h2>
   <p>The three tools are specified precisely enough to audit or re-implement, and they are not shipped. Installing this on a repository, adapting the vocabulary to a team's own seats and workstreams, measuring the capability table on their machines, writing the tools against their harnesses, and running the first two weeks of missions alongside them: that is the work, and it is the work I do.</p>
   </div>
-  <p class="note founder"><strong>Founding client, two places.</strong> The first two clients, across all offers, get 40% off their first engagement (here, the governance audit), in exchange for a case study published under their name and a testimonial.</p>
+  <p class="note founder"><strong>Founding client, one place left.</strong> The first two clients, across all offers, get 40% off their first engagement (here, the governance audit), in exchange for a case study published under their name and a testimonial.</p>
   <div class="pricebar" aria-label="The three prices"><a href="#off-audit"><span>Audit<i>2 days</i></span><b>€2 500</b></a><a href="#off-install"><span>Install<i>2 weeks</i></span><b>€12 000</b></a><a href="#off-seat"><span>Architect<i>monthly</i></span><b>€3 500</b></a></div>
   <div class="offers">
     <div class="offer lead" id="off-audit">
@@ -1202,7 +1256,8 @@ Mission #118: #118 Dashboard tiles keep their last reading while the device brid
 </section>
 </div>
 
-<div class="track" id="track-nocode" data-track="nocode">
+<noscript><span class="track" id="no-code"></span></noscript>
+<div class="track" id="track-nocode" data-track="nocode" role="region" aria-label="Office tasks" tabindex="-1">
 <hr class="rule">
 
 <section id="questions" class="wrap">
@@ -1293,7 +1348,7 @@ Mission #118: #118 Dashboard tiles keep their last reading while the device brid
   <p>Most companies I meet badly underestimate what they could hand over, and overestimate what they would have to buy to do it. So we start by looking at your real work: what can be handed over right now, what that gives you back in hours, and what must stay in human hands. Nothing to buy, and the document stays with you whatever happens next.</p>
   </div>
   <p class="note">One question first: this work, do you want to do it faster yourself, or stop doing it at all? Faster yourself: <a href="#off-kit">the 48-hour AI kit</a>. Stop doing it: the diagnostic, then the scoping day and the first agent.</p>
-  <p class="note founder"><strong>Founding client, two places.</strong> The first two clients, across all offers, get 40% off their first engagement (the scoping day or the first agent), in exchange for a case study published under their name and a testimonial.</p>
+  <p class="note founder"><strong>Founding client, one place left.</strong> The first two clients, across all offers, get 40% off their first engagement (the scoping day or the first agent), in exchange for a case study published under their name and a testimonial.</p>
   <div class="pricebar four" aria-label="The four prices"><a href="#off-diagnostic"><span>Diagnostic<i>1 hour</i></span><b>€190</b></a><a href="#off-cadrage"><span>Scoping<i>1 day</i></span><b>€1 200</b></a><a href="#off-premier"><span>First agent<i>1 week</i></span><b>€4 500</b></a><a href="#off-suivi"><span>Follow-up<i>monthly</i></span><b>€1 200</b></a></div>
   <div class="offers">
     <div class="offer lead span" id="off-diagnostic">
@@ -1404,13 +1459,31 @@ Mission #118: #118 Dashboard tiles keep their last reading while the device brid
 </section>
 </div>
 
+<section class="entry again wrap" aria-labelledby="again-q">
+    <p class="entry-q" id="again-q">And for you, it would be…</p>
+    <div class="entry-grid">
+      <a class="entry-door" role="button" href="#code" data-go="code" aria-pressed="false">
+        <svg class="i" aria-hidden="true"><use href="#i-code"/></svg>
+        <b>Code</b>
+        <span class="to"><span class="see"><span>Open </span>→</span></span>
+      </a>
+      <a class="entry-door" role="button" href="#no-code" data-go="nocode" aria-pressed="false">
+        <svg class="i" aria-hidden="true"><use href="#i-office"/></svg>
+        <b>Office tasks</b>
+        <span class="to"><span class="see"><span>Open </span>→</span></span>
+      </a>
+    </div>
+</section>
+
 </main>
 
 <div class="contact">
   <div class="wrap">
+    <h2 data-track-none>If you put AIs to work</h2>
     <h2 data-track="code">If you run more than one agent on a codebase that matters</h2>
     <h2 data-track="nocode">If your teams already put AIs to work</h2>
     <div class="who">
+      <p data-track-none>I am Simon Dupont. The fastest thing you can do is take thirty minutes and describe what you have AIs do today.</p>
       <p data-track="code">I am Simon Dupont. I run the agent team above, whose seats come and go with the work, wrote every rule in this kit the expensive way, and I install it on other people's repositories. The fastest thing you can do is take thirty minutes and describe your setup. I will tell you which of the four failures you already have.</p>
       <p data-track="nocode">I am Simon Dupont. The fastest thing you can do is take thirty minutes and describe what your staff have AIs do today. I will tell you which of the three questions is already costing you something.</p>
       <div class="lines">
@@ -1447,20 +1520,29 @@ fit();list();if(window.ResizeObserver){var o=new ResizeObserver(fit);svgs.forEac
 if(mq.addEventListener)mq.addEventListener('change',list);})();
 </script>
 <script>
-(function(){var root=document.documentElement,K='guildwork-track';
+(function(){var root=document.documentElement,K='guildwork-version',NAMED=/^(code|no-code|sans-code|nocode)$/;
 /* the track an address belongs to: a named entry, or the track that holds the anchor (an offer, a section) */
 function fromHash(h){h=(h||'').replace(/^#/,'');if(!h)return null;if(/^(no-code|sans-code|nocode|offers)$/.test(h))return 'nocode';if(h==='code')return 'code';
 var el=document.getElementById(h),t=el&&el.closest('[data-track]');return t&&t!==root&&/^(code|nocode)$/.test(t.dataset.track)?t.dataset.track:null;}
-function reach(now){var id=location.hash.replace(/^#/,'');if(!id||/^(code|no-code|sans-code|nocode)$/.test(id))return;var el=document.getElementById(id);if(el&&el.offsetParent!==null)el.scrollIntoView(now===true?{behavior:'instant'}:undefined);}
-function apply(t,scroll){root.dataset.track=t;try{localStorage.setItem(K,t)}catch(e){}
-document.querySelectorAll('.door').forEach(function(d){d.setAttribute('aria-pressed',d.dataset.go===t?'true':'false');});
-if(scroll){var el=document.getElementById('doors');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}}
-var first=fromHash(location.hash);apply(first||root.dataset.track||'code',false);
+function reach(now){var id=location.hash.replace(/^#/,'');if(!id||NAMED.test(id))return;var el=document.getElementById(id);if(el&&el.offsetParent!==null)el.scrollIntoView(now===true?{behavior:'instant'}:undefined);}
+function apply(t){root.dataset.track=t;try{localStorage.setItem(K,t)}catch(e){}
+document.querySelectorAll('.entry-door').forEach(function(d){d.setAttribute('aria-pressed',d.dataset.go===t?'true':'false');});
+document.querySelectorAll('.pick a').forEach(function(a){if(a.dataset.pick===t)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+/* a choice: open the version, go to its start, and take the keyboard there. The page's own scroll-behavior decides the motion. */
+function choose(t){apply(t);var el=document.getElementById('track-'+t);el.focus({preventScroll:true});el.scrollIntoView({block:'start'});}
+var first=fromHash(location.hash)||root.dataset.track;if(first)apply(first);
 /* a direct link to an anchor inside a track: open that track, then go to the anchor (the browser could not, it was hidden) */
-if(first){reach(true);window.addEventListener('load',function(){reach(true);});}
-document.querySelectorAll('.door').forEach(function(d){d.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',d.getAttribute('href'));apply(d.dataset.go,true);});});
-document.querySelectorAll('nav a.switch').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));apply(fromHash(a.getAttribute('href')),true);});});
-window.addEventListener('hashchange',function(){var n=fromHash(location.hash);if(n&&n!==root.dataset.track){apply(n,false);reach();}});
+if(fromHash(location.hash)){reach(true);window.addEventListener('load',function(){reach(true);});}
+/* the doors, the menu's switch and any link that names a version. On the document, so the phone menu has closed before the scroll is measured. */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');
+if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var h=a.getAttribute('href');if(!NAMED.test(h.slice(1)))return;e.preventDefault();
+if(location.hash!==h)history.pushState(null,'',h);choose(fromHash(h));});
+/* a door is a button to a screen reader: Space presses it, as Enter does */
+document.querySelectorAll('.entry-door').forEach(function(d){d.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();d.click();}});});
+window.addEventListener('hashchange',function(){var n=fromHash(location.hash);if(!n||n===root.dataset.track)return;
+if(NAMED.test(location.hash.slice(1)))choose(n);else{apply(n);reach();}});
+root.dataset.js='on';
 })();
 </script>
 <script>
@@ -1469,7 +1551,7 @@ function set(open){btn.setAttribute('aria-expanded',open?'true':'false');menu.hi
 btn.addEventListener('click',function(){set(menu.hidden);});
 menu.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-window.addEventListener('resize',function(){if(window.innerWidth>879)set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>979)set(false);});
 })();
 </script>
 <script>(function(){var c=document.getElementById("fig-you"),b=document.getElementById("you-go");if(!c||!b)return;b.addEventListener("click",function(){c.classList.add("done");var y=c.querySelector(".you");y.textContent=y.getAttribute("data-done");setTimeout(function(){c.querySelector(".more").focus()},60);});})();</script>
