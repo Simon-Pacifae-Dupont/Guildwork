@@ -717,6 +717,12 @@ html:not([data-track]) .fig-you .btn.primary:hover{background:var(--node);border
 /* where « Des tâches de bureau » would take a second line, both titles step down: the texts start level */
 @media (min-width:940px) and (max-width:1019px){.entry-door b{font-size:var(--fs-xl)}}
 @media (max-width:359px){.entry-door b{font-size:var(--fs-md)}}
+/* before a choice, the two doors come back small, between the first screen and the contact */
+.entry.again{margin:8px auto 72px}
+html[data-track] .entry.again,html:not([data-js]) .entry.again{display:none}
+.entry.again .entry-door{align-items:center;padding:16px 20px}
+.entry.again .entry-door b{margin:0;font-size:var(--fs-xl)}
+@media (max-width:640px){.entry.again{margin:0 auto 48px}.entry.again .entry-door{padding:12px 14px}.entry.again .entry-door b{font-size:var(--fs-lg)}}
 </style>
 </head>
 <body>
@@ -1459,6 +1465,22 @@ Mission #118: #118 Dashboard tiles keep their last reading while the device brid
   </div>
 </section>
 </div>
+
+<section class="entry again wrap" aria-labelledby="again-q">
+    <p class="entry-q" id="again-q">Et chez vous, ce serait plutôt…</p>
+    <div class="entry-grid">
+      <a class="entry-door" role="button" href="#code" data-go="code" aria-pressed="false">
+        <svg class="i" aria-hidden="true"><use href="#i-code"/></svg>
+        <b>Du code</b>
+        <span class="to"><span class="see"><span>Voir </span>→</span></span>
+      </a>
+      <a class="entry-door" role="button" href="#sans-code" data-go="nocode" aria-pressed="false">
+        <svg class="i" aria-hidden="true"><use href="#i-office"/></svg>
+        <b>Des tâches de bureau</b>
+        <span class="to"><span class="see"><span>Voir </span>→</span></span>
+      </a>
+    </div>
+</section>
 
 </main>
 
