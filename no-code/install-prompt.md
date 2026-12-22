@@ -12,7 +12,7 @@ documents that carry them.
 **What it does not install.** Judgement. Choosing the process that pays most to
 hand over, arbitrating the register every week, fitting the rules to your trade
 and measuring what they give back: that is the work of the
-[accompanied installation](https://simon-pacifae-dupont.github.io/Guildwork/#offres).
+[accompanied installation](https://guildwork-studio.github.io/#offres).
 
 The French version, for French-speaking teams, is
 [`install-prompt.fr.md`](install-prompt.fr.md).

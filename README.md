@@ -11,12 +11,12 @@
 
 **Governance kit for running parallel AI coding agents.**
 
-**[simon-pacifae-dupont.github.io/Guildwork](https://simon-pacifae-dupont.github.io/Guildwork/)**: the same thing, on one page.
-([Version française](https://simon-pacifae-dupont.github.io/Guildwork/fr/) of the page and of this README; the seventeen documents are in English.)
+**[guildwork-studio.github.io](https://guildwork-studio.github.io/)**: the same thing, on one page.
+([Version française](https://guildwork-studio.github.io/fr/) of the page and of this README; the seventeen documents are in English.)
 
 **The rules on one page.** Eleven working rules to paste as they are into an AI agent's instructions: [RULES.md](RULES.md) ([en français](RULES.fr.md)). The rest of this repository says where they come from.
 
-**Not a developer?** The same discipline (a contract before, a witness during, a closeout after, and a launcher that refuses to start what isn’t in order) holds a law firm, an agency or a support desk just as well. [That door is on the same page.](https://simon-pacifae-dupont.github.io/Guildwork/#no-code)
+**Not a developer?** The same discipline (a contract before, a witness during, a closeout after, and a launcher that refuses to start what isn’t in order) holds a law firm, an agency or a support desk just as well. [That door is on the same page.](https://guildwork-studio.github.io/#no-code)
 
 Guildwork is the governance one person built, incident by incident, and runs every day to hold a multi-agent AI engineering team on a real product,
 whatever its number of seats, at twenty-five merges a day: with every mission a contract, every merge behind a named gate, every
@@ -28,8 +28,8 @@ the incidents that paid for every rule.
 It is meant to be read. The three tools are specified, not shipped. One page is: the board reader below, which you can open right now.
 
 <p align="center">
-  <a href="https://simon-pacifae-dupont.github.io/Guildwork/demo/board/"><img alt="The board on the fictional Lantern example: eight counters, one per state, each carrying how it was read, and one decision card with an approve or hold choice and the exact comment it would publish." src="brand/board-demo-dark.png" width="880"></a><br>
-  <sub>The board as it runs, on the fictional Lantern example. Eight counters, one per state, green included, each carrying <em>how</em> it was read; then the one decision that is the Product Owner's and nobody else's, taken on the page where it is read, with the comment it will publish shown word for word first. It never merges. <a href="https://simon-pacifae-dupont.github.io/Guildwork/demo/board/">Open the demonstration</a>. Frozen, and it says so on its face.</sub>
+  <a href="https://guildwork-studio.github.io/demo/board/"><img alt="The board on the fictional Lantern example: eight counters, one per state, each carrying how it was read, and one decision card with an approve or hold choice and the exact comment it would publish." src="brand/board-demo-dark.png" width="880"></a><br>
+  <sub>The board as it runs, on the fictional Lantern example. Eight counters, one per state, green included, each carrying <em>how</em> it was read; then the one decision that is the Product Owner's and nobody else's, taken on the page where it is read, with the comment it will publish shown word for word first. It never merges. <a href="https://guildwork-studio.github.io/demo/board/">Open the demonstration</a>. Frozen, and it says so on its face.</sub>
 </p>
 
 ## The problem
@@ -66,8 +66,8 @@ and say which condition*; *a refusal does not prevent the mission, it moves
 it outside the gate*; *durable means reachable from a pushed ref*.
 
 <p align="center">
-  <a href="https://simon-pacifae-dupont.github.io/Guildwork/demo/canvas/"><img alt="Where a mission can stop: the operating model drawn on the Lantern example; click to open the interactive version" src="brand/lifecycle-canvas.png" width="880"></a><br>
-  <sub>Read it as a path: ten checks before a session starts (seven stable contract conditions, three guards hardened in operation), a witness and a human gate before anything lands, three exit codes decided by durability alone, a register that sends every incident back into the next contract, and a watcher drawn in two steps: what it sees, and the receive–deliver–wake route, live since 18 September 2026, that launches a mission from an armed contract and wakes the architect when the mission returns. <a href="https://simon-pacifae-dupont.github.io/Guildwork/demo/canvas/">Interactive version</a>. Hover a block to isolate its path.</sub>
+  <a href="https://guildwork-studio.github.io/demo/canvas/"><img alt="Where a mission can stop: the operating model drawn on the Lantern example; click to open the interactive version" src="brand/lifecycle-canvas.png" width="880"></a><br>
+  <sub>Read it as a path: ten checks before a session starts (seven stable contract conditions, three guards hardened in operation), a witness and a human gate before anything lands, three exit codes decided by durability alone, a register that sends every incident back into the next contract, and a watcher drawn in two steps: what it sees, and the receive–deliver–wake route, live since 18 September 2026, that launches a mission from an armed contract and wakes the architect when the mission returns. <a href="https://guildwork-studio.github.io/demo/canvas/">Interactive version</a>. Hover a block to isolate its path.</sub>
 </p>
 
 **The board, read for what it owes each seat.** Six counters, then three
@@ -88,9 +88,9 @@ process that discloses no command line, an agent started by hand.
 What the kit publishes today is the board *reader*, under
 `templates/board/`. The host reading and the decision path shown in the
 demonstration are newer, and reach the kit when they have stopped moving, which is the rule everything else here follows.
-[Demonstration](https://simon-pacifae-dupont.github.io/Guildwork/demo/board/) ·
-[the published reader](https://simon-pacifae-dupont.github.io/Guildwork/demo/board/reader/) ·
-[en français](https://simon-pacifae-dupont.github.io/Guildwork/fr/demo/board/).
+[Demonstration](https://guildwork-studio.github.io/demo/board/) ·
+[the published reader](https://guildwork-studio.github.io/demo/board/reader/) ·
+[en français](https://guildwork-studio.github.io/fr/demo/board/).
 
 ## What is in this repository
 
@@ -102,16 +102,16 @@ templates/   the files to drop into a repository: issue form, pull request templ
 examples/    one fictional mission followed end to end: issue, launcher transcript,
              generated instruction, transmission report, pull request, journal entry,
              closeout transcript, register
-demo/        the pages the site opens: the board as it runs (demo/board/, with the
-             published reader under demo/board/reader/), the no-code desk
-             (demo/desk/) and the operating canvas (demo/canvas/); French
-             versions under fr/demo/
+index.html, fr/, demo/, incidents/, companies/
+             the site's former address: each page sends to the same one on
+             guildwork-studio.github.io, whose pages live in
+             github.com/guildwork-studio/guildwork-studio.github.io
 no-code/     the prompt that installs the three no-code rules (written request, sign-off,
              register) in Claude, with its guardrails; French version alongside
 integrations/ the guildwork extension for Spec Kit (integrations/spec-kit/): a person's
              verdict, written down, before any code is
 brand/       the mark, the lockups, the design system, and every image the README
-             and the site show, each rendered from a page in demo/, never retouched
+             and the site show, each rendered from a page of the site's demo/, never retouched
 ```
 
 | Document | What it settles |

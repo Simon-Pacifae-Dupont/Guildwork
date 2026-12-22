@@ -12,7 +12,7 @@ trois documents qui les portent.
 **Ce qu'il n'installe pas.** Le jugement. Choisir le processus qui rapporte le
 plus à confier, arbitrer le registre chaque semaine, adapter les règles à votre
 métier et mesurer ce qu'elles vous rendent : c'est le travail de
-l'[installation accompagnée](https://simon-pacifae-dupont.github.io/Guildwork/fr/#offres).
+l'[installation accompagnée](https://guildwork-studio.github.io/fr/#offres).
 
 ## Le prompt
 

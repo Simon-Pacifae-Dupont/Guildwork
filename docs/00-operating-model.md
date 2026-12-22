@@ -122,7 +122,7 @@ for where it can stop: ten checks in the reference launcher (seven stable
 contract conditions plus three operational guards) before a session starts, a witness
 and a gate before anything lands, and a register that sends every incident
 back into the next contract. It is drawn, block by block, at
-[`demo/canvas/`](../demo/canvas/) (French: [`fr/demo/canvas/`](../fr/demo/canvas/)),
+[`demo/canvas/`](https://guildwork-studio.github.io/demo/canvas/) (French: [`fr/demo/canvas/`](https://guildwork-studio.github.io/fr/demo/canvas/)),
 the same canvas the README shows; hover a block to isolate its path.
 
 1. **The contract is written** on the issue form, by the architect seat.

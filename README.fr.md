@@ -11,11 +11,11 @@
 
 **Pack de gouvernance pour faire tourner plusieurs agents de code IA en parallèle.**
 
-**[simon-pacifae-dupont.github.io/Guildwork/fr/](https://simon-pacifae-dupont.github.io/Guildwork/fr/)** : la même chose, sur une seule page.
+**[guildwork-studio.github.io/fr/](https://guildwork-studio.github.io/fr/)** : la même chose, sur une seule page.
 
 **Les règles sur une page.** Onze règles de travail, à coller telles quelles dans les instructions d'un agent IA : [RULES.fr.md](RULES.fr.md). Le reste du dépôt dit d'où elles viennent.
 
-**Vous ne développez pas ?** La même discipline (un contrat avant, un témoin pendant, un bilan après, et un lanceur qui refuse de démarrer ce qui n’est pas en règle) tient aussi bien un cabinet, une agence ou un service client. [Cette entrée est sur la même page.](https://simon-pacifae-dupont.github.io/Guildwork/fr/#sans-code)
+**Vous ne développez pas ?** La même discipline (un contrat avant, un témoin pendant, un bilan après, et un lanceur qui refuse de démarrer ce qui n’est pas en règle) tient aussi bien un cabinet, une agence ou un service client. [Cette entrée est sur la même page.](https://guildwork-studio.github.io/fr/#sans-code)
 
 Guildwork est la gouvernance qu'une seule personne a construite, incident après incident, et qui tourne chaque jour pour tenir une équipe
 d'ingénierie IA multi-agents sur un produit réel, quel que soit son nombre de sièges, à vingt-cinq merges par jour : chaque mission un
@@ -29,14 +29,14 @@ Il est fait pour être lu. Les trois outils sont spécifiés, pas livrés. Une p
 suite.
 
 <p align="center">
-  <a href="https://simon-pacifae-dupont.github.io/Guildwork/fr/demo/board/"><img alt="Le tableau sur l'exemple fictif Lantern : huit compteurs, un par état, portant chacun la façon dont il a été lu, et une carte de décision avec un choix approuver ou suspendre et le commentaire exact qu'elle publierait." src="brand/board-demo.fr.png" width="880"></a><br>
-  <sub>Le tableau tel qu'il tourne, sur l'exemple fictif Lantern. Huit compteurs, un par état, vert compris, portant chacun <em>comment</em> il a été lu ; puis la seule décision qui revient au Product Owner et à personne d'autre, prise sur la page où elle se lit, le commentaire qu'elle publiera étant montré mot pour mot avant. Il ne fusionne jamais. <a href="https://simon-pacifae-dupont.github.io/Guildwork/fr/demo/board/">Ouvrir la démonstration</a>. Figée, et elle le dit sur sa face. <a href="https://simon-pacifae-dupont.github.io/Guildwork/fr/demo/board/reader/">Le lecteur livré est ici</a>, lui aussi en français.</sub>
+  <a href="https://guildwork-studio.github.io/fr/demo/board/"><img alt="Le tableau sur l'exemple fictif Lantern : huit compteurs, un par état, portant chacun la façon dont il a été lu, et une carte de décision avec un choix approuver ou suspendre et le commentaire exact qu'elle publierait." src="brand/board-demo.fr.png" width="880"></a><br>
+  <sub>Le tableau tel qu'il tourne, sur l'exemple fictif Lantern. Huit compteurs, un par état, vert compris, portant chacun <em>comment</em> il a été lu ; puis la seule décision qui revient au Product Owner et à personne d'autre, prise sur la page où elle se lit, le commentaire qu'elle publiera étant montré mot pour mot avant. Il ne fusionne jamais. <a href="https://guildwork-studio.github.io/fr/demo/board/">Ouvrir la démonstration</a>. Figée, et elle le dit sur sa face. <a href="https://guildwork-studio.github.io/fr/demo/board/reader/">Le lecteur livré est ici</a>, lui aussi en français.</sub>
 </p>
 
 > **Les dix-sept documents du pack sont en anglais** et le restent : c'est la
 > langue de travail du système, et une règle qui existe en deux versions
 > finit par exister en deux versions différentes. Cette page et
-> [la page de présentation](https://simon-pacifae-dupont.github.io/Guildwork/fr/)
+> [la page de présentation](https://guildwork-studio.github.io/fr/)
 > sont là pour décider, en français, si le reste vaut la lecture.
 
 ## Le problème
@@ -77,8 +77,8 @@ déplace hors de la porte* ; *durable veut dire atteignable depuis une
 référence poussée*.
 
 <p align="center">
-  <a href="https://simon-pacifae-dupont.github.io/Guildwork/fr/demo/canvas/"><img alt="Où une mission peut s'arrêter : le modèle de fonctionnement dessiné sur l'exemple Lantern ; cliquer pour ouvrir la version interactive" src="brand/lifecycle-canvas.fr.png" width="880"></a><br>
-  <sub>À lire comme un chemin : dix contrôles avant qu'une session démarre (sept conditions stables du contrat, trois garde-fous durcis par l'usage), un témoin et une porte humaine avant toute intégration, trois codes de sortie décidés par la seule durabilité, un registre qui renvoie chaque incident dans le contrat suivant, et un watcher dessiné en deux temps : ce qu'il voit, et la route recevoir–transmettre–réveiller, active depuis le 18 septembre 2026, qui lance une mission depuis un contrat armé et réveille l'architecte quand la mission revient. <a href="https://simon-pacifae-dupont.github.io/Guildwork/fr/demo/canvas/">Version interactive</a>. Survolez un bloc pour isoler son chemin.</sub>
+  <a href="https://guildwork-studio.github.io/fr/demo/canvas/"><img alt="Où une mission peut s'arrêter : le modèle de fonctionnement dessiné sur l'exemple Lantern ; cliquer pour ouvrir la version interactive" src="brand/lifecycle-canvas.fr.png" width="880"></a><br>
+  <sub>À lire comme un chemin : dix contrôles avant qu'une session démarre (sept conditions stables du contrat, trois garde-fous durcis par l'usage), un témoin et une porte humaine avant toute intégration, trois codes de sortie décidés par la seule durabilité, un registre qui renvoie chaque incident dans le contrat suivant, et un watcher dessiné en deux temps : ce qu'il voit, et la route recevoir–transmettre–réveiller, active depuis le 18 septembre 2026, qui lance une mission depuis un contrat armé et réveille l'architecte quand la mission revient. <a href="https://guildwork-studio.github.io/fr/demo/canvas/">Version interactive</a>. Survolez un bloc pour isoler son chemin.</sub>
 </p>
 
 **Le tableau, lu pour ce qu'il doit à chaque siège.** Six compteurs, puis
@@ -101,9 +101,9 @@ Ce que le pack livre aujourd'hui, c'est le *lecteur*, sous
 `templates/board/`. La lecture de l'hôte et le chemin de décision montrés
 dans la démonstration sont plus récents, et rejoindront le pack quand ils
 auront cessé de bouger, c'est la règle que tout le reste ici applique.
-[Démonstration](https://simon-pacifae-dupont.github.io/Guildwork/fr/demo/board/) ·
-[le lecteur livré, en français](https://simon-pacifae-dupont.github.io/Guildwork/fr/demo/board/reader/) ·
-[in English](https://simon-pacifae-dupont.github.io/Guildwork/demo/board/).
+[Démonstration](https://guildwork-studio.github.io/fr/demo/board/) ·
+[le lecteur livré, en français](https://guildwork-studio.github.io/fr/demo/board/reader/) ·
+[in English](https://guildwork-studio.github.io/demo/board/).
 
 ## Ce que contient ce dépôt
 
@@ -116,16 +116,16 @@ templates/   les fichiers à poser dans un dépôt : formulaire d'issue, gabarit
 examples/    une mission fictive suivie de bout en bout : issue, transcription du lanceur,
              instruction générée, rapport de transmission, pull request,
              entrée de journal, transcription de clôture, registre
-demo/        les pages que le site ouvre : le tableau tel qu'il tourne (demo/board/,
-             avec le lecteur livré sous demo/board/reader/), le bureau sans code
-             (demo/desk/) et le canvas de fonctionnement (demo/canvas/) ; versions
-             françaises sous fr/demo/
+index.html, fr/, demo/, incidents/, companies/
+             l'ancienne adresse du site : chaque page renvoie vers la même sur
+             guildwork-studio.github.io, dont les pages sont dans
+             github.com/guildwork-studio/guildwork-studio.github.io
 no-code/     le prompt qui installe les trois règles sans code (demande écrite, relecture,
              registre) dans Claude, avec ses garde-fous ; version anglaise à côté
 integrations/ l'extension guildwork pour Spec Kit (integrations/spec-kit/) : le verdict
              d'une personne, écrit, avant la première ligne de code
 brand/       la marque, les lockups, le design system, et chaque image que le README
-             et le site montrent, toutes rendues depuis une page de demo/, jamais retouchées
+             et le site montrent, toutes rendues depuis une page du dossier demo/ du site, jamais retouchées
 ```
 
 | Document | Ce qu'il tranche |

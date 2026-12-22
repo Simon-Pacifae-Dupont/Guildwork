@@ -29,7 +29,7 @@ on claude.ai with the GitHub connector, the host that provides
 plain web server cannot, and the page then says so instead of showing an
 empty board.
 
-The [Lantern demonstration](https://simon-pacifae-dupont.github.io/Guildwork/demo/board/)
+The [Lantern demonstration](https://guildwork-studio.github.io/demo/board/)
 is this same page with `SOURCE = "static"` and a frozen snapshot embedded, so
 that the reading can be seen without a repository behind it.
 
