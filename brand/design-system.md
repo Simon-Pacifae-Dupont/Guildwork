@@ -75,7 +75,7 @@ as « Givre et lumière de bord ». It has four parts: a grain over the ground, 
 white glaze over each surface's own fill, a one-pixel light along a surface's
 top edge, and frosted glass on what floats and on nothing else. Every value
 below reads the place's own tokens, so Code and Work differ only by their
-grounds and inks.
+inks.
 
 | Layer | Token | Value | On |
 |---|---|---|---|
@@ -121,45 +121,42 @@ forced-colours theme it falls back to a 3 px `border-left` in `CanvasText`.
 agent and nothing else. For the same reason, in the Studio, Code and Work
 alike, the brand amber `--amber` appears only in the logo and the logotype.
 
-The Studio has two places, Code and Work. Each sits on its own `--ground`,
+The Studio has two places, Code and Work. Both sit on the same `--ground`,
 shaded and grained as above, and neither glows. They are told apart by what
-they hold, terminals in Code and documents in Work, and by Work's plum
-ground and each place's ink. The Studio's titles are IBM Plex Sans. Newsreader sets
+they hold, terminals in Code and documents in Work, and by each place's
+ink. The Studio's titles are IBM Plex Sans. Newsreader sets
 one title only: a decision's title in the console. `--well` stays the well (a
 terminal, code, an input), never the ground of a place.
 
-**The two places' grounds and inks** (the Product Owner's « Deux encres »,
-16 and 17 October 2026). Code keeps the navy ladder of *Ground and ink*.
-Work swaps it for a dark plum one: every level keeps its role, and each value
-is flat, as the navy is. Each place has one ink, its *for you* colour (see
-*The six states*). In Work that ink is also the accent: links, the keyboard
-ring and the lead glaze.
+**One ground, two inks** (the Product Owner's « Deux encres », 16 and 17
+October 2026; one ground for both places since 22 December 2026). Code and
+Work share the navy ladder of *Ground and ink*: every ground, surface, line
+and card is the same in both. Each place has one ink, its *for you* colour
+(see *The six states*). In Work that ink is also the accent: links, the
+keyboard ring and the lead glaze.
 
 | Token | Code | Work |
 |---|---|---|
-| `--ground` | `#0B1526` | `#1D0D13` |
-| `--surface` | `#0A1322` | `#1A0A10` |
-| `--strip` / `--surface-2` | `#14223A` | `#341924` |
-| `--line` | `#1D2B44` | `#3A222B` |
-| `--line-strong` | `#2B3B57` | `#533340` |
-| `--well` | `#070D18` | `#0F0408` |
 | `--accent` | `#5CB9C4` | the Work ink |
-| the place's ink: `--ink-code`, `--ink-work` | `#6CD0DA` | `#FB9DC2` |
-| its tint: `--ink-code-tint`, `--ink-work-tint` | `#173B45` | `#4E2235` |
+| the place's ink: `--ink-code`, `--ink-work` | `#6CD0DA` | `#C2D75C` (anis) |
+| its tint: `--ink-code-tint`, `--ink-work-tint` | `#173B45` | `#303804` |
 
 `--ink`, `--ink-2`, `--muted`, the amber and every machine state's hue are
 the same in both places. Each ink passes one guard: at least 0.08 OKLab from every state
 colour and from the other ink, and AA on its ground, on its tint, and as a
-fill under `--ground` text. The Code ink reads 10.15 : 1 on its ground and
-6.68 : 1 on its tint; the Work ink 9.56 : 1 on the plum ground and 6.67 : 1
-on its tint. On the plum ground `--ink` reads 16.10 : 1 and `--ink-2`
-8.03 : 1, and `--muted` stays non-text there too (4.18 : 1).
+fill under `--ground` text. The Code ink reads 10.15 : 1 on the ground and
+6.68 : 1 on its tint.
 
 The Work ink is the Product Owner's to pick, in the Studio's settings
-(« Réglages › Encre »): framboise `#FB9DC2`, the default and the one this
-file names, or fuchsia `#F176DA`, anis `#C2D75C` or « bureau chaud »
-`#EDE6DA`, each with its own tint. Bureau chaud brings its own warm ground,
-`#17130F`, in place of the plum; the three others sit on the plum.
+(« Réglages › Encre »). Anis is the default and the one this file names. No
+ink changes the ground:
+
+| Work ink | Value | Tint | On the ground | On its tint |
+|---|---|---|---|---|
+| anis, the default | `#C2D75C` | `#303804` | 11.46 : 1 | 7.78 : 1 |
+| framboise | `#FB9DC2` | `#4E2235` | 9.31 : 1 | 6.67 : 1 |
+| fuchsia | `#F176DA` | `#492441` | 7.26 : 1 | 5.18 : 1 |
+| ivoire (stored as `bureau-chaud`) | `#EDE6DA` | `#45423C` | 14.73 : 1 | 8.07 : 1 |
 
 Beyond those layers, a gradient appears in the Studio only as a pattern that
 carries information. The patterns are the hatching of an unproved step, La
@@ -203,8 +200,8 @@ labels and its confirm button are all `--s-you`, which is why the card is
 the one place where a button is ivory on navy.
 
 **In the Studio, *for you* is the place's ink.** Code sets it in `#6CD0DA`
-on the tint `#173B45`, Work in `#FB9DC2` on `#4E2235` (*The two places'
-grounds and inks*, above), so the decider's colour also says which place is
+on the tint `#173B45`, Work in its own ink, `#C2D75C` on `#303804` by
+default (*One ground, two inks*, above), so the decider's colour also says which place is
 owed. The ink is still no machine state's hue: the guard keeps it at least
 0.08 OKLab from each of them. The boards and the shipped reader keep the
 ivory.
@@ -213,9 +210,8 @@ ivory.
 The Studio's `--s-queued` is `#99941F` on the tint `#222925`, not the
 board's blue. Beside the Code ink and the teal accent, a light-blue *next*
 read as « waiting for your answer »: « Bleu clair n'est pas la couleur de
-"attend une réponse" ? ». The olive reads 5.75 : 1 on the Code ground,
-5.01 : 1 on Code's `--strip`, 5.91 : 1 on the plum ground, 5.04 : 1 on
-Work's `--strip` and 4.68 : 1 on its own tint. That tint is the one the
+"attend une réponse" ? ». The olive reads 5.75 : 1 on the ground,
+5.01 : 1 on `--strip` and 4.68 : 1 on its own tint. That tint is the one the
 Studio chose, not the twenty-percent mix above. The boards and the shipped
 reader keep the blue `#79B4E0` on `#203348`; moving them to the olive is a
 change of its own, made here first, with their images re-rendered.
@@ -600,10 +596,12 @@ was taken from. Any difference between that commit and this file's `main`
 is drift until the Studio's next lot closes it.
 
 On 21 December 2026 this file was aligned on the Studio's own
-`studio/static/tokens.css`, at the Product Owner's word: Work's plum ground,
-the Code and Work inks, *for you* in the place's ink, and the olive *next*.
+`studio/static/tokens.css`, at the Product Owner's word: the Code
+and Work inks, *for you* in the place's ink, and the olive *next*.
 Those values shipped in the Studio before they were written here; from this
-date they change here first, like every other token.
+date they change here first, like every other token. On 22 December 2026 the
+Product Owner took Work off its plum ground and made anis its default ink.
+The Studio shipped it on 23 December, and this file follows.
 
 ## Two languages, one skeleton
 
