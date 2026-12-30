@@ -56,7 +56,9 @@ without ever leaving the navy family. Two shadows only: `--shadow`
 surface. Its rows take no fill and no frame of their own. A `--line`
 hairline parts them, a row carries its state's 3 px edge, and `--strip`
 marks the hover. A row is framed only while it is selected, so the one
-framed thing on a screen is the one chosen. A row that stands alone,
+framed thing on a screen is the one chosen. (In the Studio the hover is a
+veil, and some rows say the choice by a thread: *How a thing answers* and
+*What is chosen*, below.) A row that stands alone,
 outside any panel, stays *surface*. Boxes inside a box say nothing the
 panel does not already say.
 
@@ -73,7 +75,8 @@ and *card-lead* draw no 168° gradient there, and `--shadow` is `none`. Since
 5 November 2026 its relief is its own, the direction the Product Owner chose
 as « Givre et lumière de bord ». It has four parts: a grain over the ground, a
 white glaze over each surface's own fill, a one-pixel light along a surface's
-top edge, and frosted glass on what floats and on nothing else. Every value
+top edge, and a blurred ground under what floats and nothing else: glass for a
+menu, a denser one for a window. Every value
 below reads the place's own tokens, so Code and Work differ only by their
 inks.
 
@@ -82,18 +85,19 @@ inks.
 | grain | `--grain`, `--grain-opacity` | a grey fractal-noise SVG (`feTurbulence`, base frequency 0.85, 3 octaves, desaturated), at opacity 0.07 | one layer fixed over the ground and under all content, `pointer-events: none`; never one per panel |
 | ground shade | `--ground-shade` | 180°: the ground mixed 3 % toward white at the top, the ground itself at 40 %, mixed 15 % toward black at the foot (oklab) | the page, fixed to the window. It has no hue of its own and no centre: it is not a glow |
 | glaze | `--glaze` | 180°: white 4.5 % → 1.2 % | a panel, a card, the bar: laid over the surface's own fill, `background: var(--glaze), var(--surface)` |
-| glaze, selected | `--glaze-selected` | 180°: white 8 % → 3 % | a selected control |
+| glaze, selected | `--glaze-selected` | 180°: white 8 % → 3 % | a chosen card, the phone's chosen tab |
 | edge light | `--edge-light` | `inset 0 1px 0`, white 8 % | the top edge of a panel or a card |
-| edge light, selected | `--edge-light-selected` | `inset 0 1px 0`, white 12 % | a selected control |
+| edge light, selected | `--edge-light-selected` | `inset 0 1px 0`, white 12 % | a chosen card, the phone's chosen tab |
 | lead | `--glaze-lead`, `--edge-light-lead` | the place's « for you » ink at 13 % → 4 % over the top 60 %; its top edge in that ink at 55 % | the one featured object of a screen, at most one |
 | filled | `--glaze-filled`, `--edge-light-filled` | white 14 % → 0 over the button's own ink; a top edge of white 45 % | a filled button |
-| well | `--well-inset` | `inset 0 1px 2px`, black 40 % | a field, the search, the place switch: a hole under the glaze |
-| glass | `--glass`, `--glass-blur`, `--edge-light-glass` | `--strip` at 78 % → 72 %; `backdrop-filter: blur(16px) saturate(140%)`; a top edge of white 14 %; with `--shadow-lift` | what floats, and only that |
+| well | `--well-inset` | `inset 0 1px 2px`, black 40 % | a field, the search: a hole under the glaze |
+| glass | `--glass`, `--glass-blur`, `--edge-light-glass` | `--strip` at 78 % → 72 %; `backdrop-filter: blur(16px) saturate(140%)`; a top edge of white 14 %; with `--shadow-lift` | a menu, a panel hung from its button, a sheet of the phone |
+| window | `--window` | `--strip` at 94 % over the same blur, with no glaze; the same top edge and shadow | every window that opens over a page (*One material for every window*, below) |
 
-- **What floats is glass; nothing else is blurred.** Floating means the
-  decision layer, the palette, menus, popovers, sheets, a confirmation,
-  Settings, a widget while it is dragged, and a footer pinned over scrolling
-  content. These are also the only places `--shadow-lift` appears. Nothing at
+- **What floats is blurred; nothing else is.** Floating means a window, a
+  menu, a popover, a sheet, a widget while it is dragged, and a footer pinned
+  over scrolling content. A window has the window's material, the others have
+  glass. These are also the only places `--shadow-lift` appears. Nothing at
   rest in the page lifts, and the one featured object of a screen is lit by
   the lead glaze, framed in `--line-strong`, and does not lift.
 - **No glow.** The ground shade is the page's only gradient, and it has no
@@ -101,16 +105,19 @@ inks.
 - **Text keeps its tokens.** On a glazed surface, contrast is measured
   against the glaze's lightest colour under the text, as for any gradient.
   The glaze never earns a text a lighter token.
-- **Selection** changes a frame's colour and its glaze. It never changes the
-  frame's thickness and never adds a ring. Focus keeps the one ring
+- **Selection** is a thread under the words, or, on a card or a tile, the
+  frame's colour, its ground, or both (*What is chosen: « Le fil »*, below). It never
+  changes a frame's thickness and never adds a ring. Focus keeps the one ring
   (*Focus and selection*, below).
 - **Where transparency is refused, C steps back.** Under
-  `prefers-reduced-transparency: reduce` or `prefers-contrast: more`, glass
-  becomes opaque `--strip` under the glaze, with no blur, and the grain goes
-  to 0. Under `forced-colors: active`, grain, glaze, edge light and glass all
-  drop away.
-- **On the phone**, the grain and the glaze are the same. The palette and the
-  sheets keep their blur.
+  `prefers-reduced-transparency: reduce` or `prefers-contrast: more`, and in a
+  browser that cannot blur, glass becomes opaque `--strip` under the glaze, a
+  window opaque `--strip`, with no blur. The first two also take the grain to
+  0. Under `forced-colors: active`, grain, glaze, edge light and glass all drop
+  away, and a window is `Canvas`.
+- **On the phone**, the grain and the glaze are the same. Sheets and menus keep
+  their blur. A window covers the page there, so it is opaque `--strip`: the
+  page would show through as a smudge.
 
 A state is said by its 3 px edge, `box-shadow: inset 3px 0 0` in the
 state's hue, on a row and on a card alike. It is not a shadow, and it sits on
@@ -168,6 +175,36 @@ ivory frame and inset shadow. It is a preview, not an outcome, so it never
 uses the green *landed* tint. Green appears only where the confirmed action
 leads: in the frozen demonstration, the ring at the pointer's tip.
 
+### One material for every window (December 2026)
+
+The Product Owner asked on 26 December 2026 whether it was normal that
+windows still had different colours. They no longer do. Every window that
+opens over a page (a decision, a dialog, the palette, Settings, a tool's
+window) has one ground, one edge, one shadow and one veil. On the phone,
+Settings is a sheet, and keeps the sheets' glass.
+
+| Part | Value |
+|---|---|
+| ground | `--window`: `--strip` at 94 %, over `--glass-blur`, with no glaze |
+| edge | 1 px of `--line-strong`, `--radius-panel`; none for a window that takes the phone's whole screen |
+| shadow | `--edge-light-glass` over `--shadow-lift` |
+| veil | `--veil`: `--ground` at 70 %, over the page and under the window. On a computer it starts under the top bar, which stays lit |
+| head | the title at 16 px and 600, in a head of 48 px on a computer and a little taller on the phone, with a cross at its end. A window that only asks a question has a title of 20 px and no head |
+
+- **It stands in the middle, across and down. Only its size changes.** A window
+  that holds a page has one height, whatever is in it: 47rem (Settings has
+  51.25), less when the screen is lower, never into the bar. A window that asks
+  one thing has the height of its content. The palette's top never moves while
+  its results change. The notebook stands at the right, beside the page it notes,
+  and the new request can be moved: both are written in while the page is read.
+- **No veil where the page behind is still used.** Three windows of the Studio
+  have none (a new request, the notebook, the tests): the page is read, scrolled
+  and pressed while they stand. The new request, which can lie over rows of its
+  own colour, adds a 3 px line of the ground and a wider shadow.
+- **A window is not a menu.** A menu, and a panel hung from its button, stay
+  glass and open at that button. The phone's sheets rise from the foot over
+  `--scrim`, `--ground` at 45 %.
+
 ## The six states: the reference board's hues, never the site's
 
 A state colours exactly three things: the counter of that state, the badge
@@ -180,7 +217,7 @@ be swapped for them.
 |---|---|---|---|---|---|
 | running: the mission is executing | `--flight` / `--s-run` | `#E8AE57` | `#36322D` | `#8F5C10` | `#F9EDD8` |
 | holds the screen / the bench: running *and* holding the one exclusive resource | `--s-bridge` | `#BDA2E4` | `#2E3049` | `#6B4795` | `#ECE4F6` |
-| next: queued, with its rank | `--idle` / `--s-next` | `#79B4E0` | `#203348` | `#1A5384` | `#DDE9F3` |
+| next: queued, with its rank | `--idle` / `--s-next` | `#99941F` (olive) | `#222925` | `#1A5384` | `#DDE9F3` |
 | for you: nothing moves without your decision | `--owed` / `--s-you` | `#F3EDE2` (the ink) | `#393E48` | `#0B1526` (the ink) | `#E4DFD3` |
 | landed: merged, or ruled | `--landed` / `--s-done` | `#78C48C` | `#203637` | `#1C6640` | `#DCEBE1` |
 | broken: something must be repaired before anything moves again | `--broken` / `--s-broken` | `#EC8A79` | `#372B33` | `#9C3223` | `#F8E1DC` |
@@ -206,15 +243,25 @@ owed. The ink is still no machine state's hue: the guard keeps it at least
 0.08 OKLab from each of them. The boards and the shipped reader keep the
 ivory.
 
-**In the Studio, *next* is olive** (the Product Owner, 27 November 2026).
-The Studio's `--s-queued` is `#99941F` on the tint `#222925`, not the
-board's blue. Beside the Code ink and the teal accent, a light-blue *next*
-read as « waiting for your answer »: « Bleu clair n'est pas la couleur de
-"attend une réponse" ? ». The olive reads 5.75 : 1 on the ground,
-5.01 : 1 on `--strip` and 4.68 : 1 on its own tint. That tint is the one the
-Studio chose, not the twenty-percent mix above. The boards and the shipped
-reader keep the blue `#79B4E0` on `#203348`; moving them to the olive is a
-change of its own, made here first, with their images re-rendered.
+***Next* is olive, in the Studio and in the kit** (the Product Owner,
+27 November 2026 for the Studio, 30 December 2026 for the kit).
+*Next* is `#99941F` on the tint `#222925`, the Studio's `--s-queued`: in the
+board's template and in the board and desk images. It was the reference
+board's blue `#79B4E0` on `#203348`, which the demonstration pages of the
+public site still show. Beside the Code ink and the teal accent, a light-blue
+*next* read as « waiting for your answer »: « Bleu clair n'est pas la couleur
+de "attend une réponse" ? ». The olive reads 5.75 : 1 on the ground,
+5.85 : 1 on `--surface`, 5.01 : 1 on `--surface-2` and `--strip`, and
+4.68 : 1 on its own tint; a filled *next* badge or button sets the ground on
+the olive at 5.75 : 1.
+
+**The olive tint is an exception to the twenty-percent rule.** The rule
+would give `#272D21`; *next* keeps the Studio's `#222925`, so the Studio
+and the kit show one *next*. The rule stays for every other state.
+
+**The template's light theme keeps its blue** `#1A5384` on `#DDE9F3` for
+now: the dark olive reads 2.73 : 1 on the ivory ground and 3.18 : 1 on
+white, so a light olive is a colour of its own, still to be ruled.
 
 **Red means broken, and nothing else.** Red is what a reader feels as
 "something went wrong", so no state that means "your turn" may use it.
@@ -374,6 +421,43 @@ because the sixteenth is the drop-in files, not a hole. When a screen shows
 more ground than content between two sections, the fix is the token, not
 the section.
 
+### Inside an object: the Studio's scale (December 2026)
+
+The four gaps are the site's, and separate objects. Inside an object, and
+between the parts of an application's screen, the Studio has a scale of its own:
+
+**2, 4, 6, 8, 10, 12, 16, 24, 32, 48 and 72 px.** Every padding, margin and gap
+is one of them; 0 and 1 px are free. Four have a name:
+
+| Token | Value | For |
+|---|---|---|
+| `--space-1` | 4 px | an icon and its word in a small mark; a chip's top and bottom |
+| `--space-2` | 8 px | controls in one row; the rows of a list |
+| `--space-3` | 12 px | the sides of a button, a row or a card; the items of a group |
+| `--space-4` | 16 px | a panel's sides; two groups of one panel |
+
+- **A length that lines two things up is written by its parts**, as
+  `calc(16px + var(--space-3))`, so the reader sees what it follows.
+- **One edge for every view.** Above 640 px, a view's title, its controls and
+  its frames end `--page-edge`, 16 px, from the window, whether the view scrolls
+  or not. What scrolls keeps its bar inside that edge. On the phone the edge is
+  12 px.
+
+### Thresholds: a page changes three times
+
+| Width | What changes |
+|---|---|
+| 640 px | the phone: one column, 44 px targets, menus that rise from the foot. From 641 px, the computer |
+| 900 px | a narrow window: side by side becomes one under the other |
+| 1280 px | the whole width: every column has its place |
+
+A new page takes no other width for itself; a few older ones still do,
+until they are redrawn. A part that needs one of its own asks
+its container (`@container`), in rem or em, with a comment above it that names
+the content that stops fitting. The screen it is drawn for first is
+1707 × 930, then a tall half screen, 1097 × 1186, then 390 × 844. A page
+never scrolls sideways.
+
 ## Corners: one radius per role (October 2026)
 
 A corner says what kind of object it is, so every radius is a role, never a
@@ -386,8 +470,8 @@ same screen at 2 px and at 8–12 px.
 |---|---|---|
 | `--radius-board` | 2 px | the board demonstrations, the shipped board reader, the 3 px state rule's ends |
 | `--radius-site` | 10 px | the site's cards, frames and buttons |
-| `--radius-panel` | 12 px | the Studio's panels, dialogs and the one raised surface of a screen |
-| `--radius-control` | 8 px | the Studio's rows, buttons, fields and search; 10 px for a primary button 46 px or taller |
+| `--radius-panel` | 12 px | the Studio's panels, its windows and the one raised surface of a screen |
+| `--radius-control` | 8 px | the Studio's rows, cards, buttons, fields, search and menus; 10 px for a primary button 46 px or taller |
 | `--radius-key` | 5 px | a keyboard key shown beside an action |
 | `--radius-pill` | 999 px | a state pill and a count |
 | `--radius-paper` | 3 px | a document shown as itself (a letter, a quote) on the no-code desk |
@@ -398,8 +482,8 @@ A circle stays a circle (an avatar, a dot, a knot on the day's thread).
 November 2026, the Product Owner's choice after comparing three shapes,
 each magnified six times beside today's). A state row, a state card and a
 terminal's tab in the Studio's rail have their two left corners square, and
-their right corners keep their role's radius (8 px for a row or a tab,
-12 px for a card). The edge does not move: it stays `inset 3px 0 0` inside
+their right corners keep their role's radius (8 px for a row, a tab or a
+card). The edge does not move: it stays `inset 3px 0 0` inside
 the 1 px border, so it runs straight over the whole height instead of
 thinning into the corner's arc. An object without an edge keeps four equal
 corners. A row inside a panel is a line and has no radius at all.
@@ -440,9 +524,9 @@ and a fluid heading clamps between two steps of the ramp.
   included. A link inside a sentence is exempt; a link alone on its line is
   not. An icon button carries its name (`aria-label` and a tooltip) and
   never shrinks.
-- **Selection changes a border's colour, and its background where needed:**
-  never its thickness, never an outer ring, and the content does not move by
-  a pixel. A keyboard focus is always visible and never looks like
+- **Selection is a thread, or a border's colour with its background where
+  needed:** never a border's thickness, never an outer ring, and the content
+  does not move by a pixel. A keyboard focus is always visible and never looks like
   selection: it adds a 2 px ring (see « Focus and selection » below).
 - **Weights 400, 500 and 600, upright only.** No 700, no italics: emphasis
   is colour or weight 600, never a slant.
@@ -484,7 +568,9 @@ the seams in the corners and the boxes that move.
    - The keyboard: 2 px in the space's accent.
    - On a filled control whose fill is near the accent: the ground's colour, 2
      px inside the edge, so that the fill keeps a rim outside it.
-   - The selection: the element's own 1 px border, in the secondary ink.
+   - The selection, on a card or a mission's row: the element's own 1 px border, in the
+     secondary ink. A choice among words or icons, or in a list of names, has
+     no border: its thread says it (*What is chosen: « Le fil »*, below).
    - The keyboard on a selected element: one ring, the keyboard's.
 7. **Forced colours.** The keyboard is `Highlight` at 2 px and the selection
    `Highlight` at 1 px. A state's own edge keeps `CanvasText`.
@@ -499,7 +585,7 @@ The constructions, in CSS:
 - **A host whose layers reach its edge:** `::after { content: ""; position:
   absolute; inset: -1px; border: 2px solid var(--ring-key); border-radius:
   inherit; pointer-events: none; z-index: <above its layers>; }`
-- **The selection:** `border-color: var(--ring-pick);`
+- **The selection of a card or a mission's row:** `border-color: var(--ring-pick);`
 
 **The checks.**
 
@@ -524,6 +610,126 @@ and 2, at every text size the product offers:
    without the ring.
 8. **Forced colours:** the ring is `Highlight`, and a state's edge stays
    `CanvasText`.
+
+## What is chosen: « Le fil » (December 2026)
+
+The Product Owner's choice of 24 December 2026: in the Studio, what is chosen
+is said by a thread. The words light up in `--ink`, their icon takes the
+place's ink, and a line of that ink runs under them. No frame, no track, no
+fill, no heavier weight, and nothing moves.
+
+This thread is a line under a word. It is not the thread of *Focus lights the
+thread*, which is the set of objects that share a number.
+
+| Token | Value | For |
+|---|---|---|
+| `--pick` | the place's ink, `--ink-code` or `--ink-work` | the thread, and the chosen icon |
+| `--pick-w` | 2 px, 3 px under forced colours | its thickness |
+| `--pick-gap` | 6 px under the letters' baseline; 8 px in a selector | its distance from the words |
+
+- **It is as wide as what it underlines**: from the first letter to the last,
+  the icon included where there is one. Under an icon or a figure that stands
+  alone it is centred, with a fixed length for the whole group.
+- **At rest, the other choices have no thread.** Under the pointer, one comes,
+  in `--ink-2`; dashed in `--ink-3` under a choice that cannot be made now. On a
+  touch screen there is none. (The Product Owner, 30 December 2026, after
+  four days with a pale thread under every choice.)
+- **A selector is one box, the same everywhere**: each cell is 32 px high, 44 on
+  the phone, with 12 px on each side of what it shows, at 14 px and 500. A page
+  places it and never redraws it.
+- **Where the thing chosen is a block, there is no word to underline.** A card
+  takes a 1 px border in `--ink-2` and a ground one step up; a mission's row the
+  border alone; a tile of Settings the ground alone. In a menu, a tick says it;
+  a checkbox and a radio are filled.
+- **The left edge never says a choice.** It says a state.
+- **With the keyboard**, the ring is drawn on the cell's edge and the thread
+  rises to stay 2 px clear of it.
+- **It is drawn by a border**, which forced colours keep; there it is
+  `Highlight`.
+
+## Buttons and menus (December 2026)
+
+**One button.** A page takes the component and writes neither its height, its
+padding nor its colours.
+
+| Kind | Look | Where |
+|---|---|---|
+| button | 32 px high, 44 on the phone; 12 px on each side, 8 px from its icon to its word; 14 px at 500; `--surface-2` under the glaze, 1 px of `--line-strong`, the edge light | every action |
+| primary | 40 px high, 44 on the phone; 16 px on each side; weight 600; filled with the place's ink, its words in `--ground` | the one action a place exists for: at most one in a view, and one in a window over it |
+| quiet | no ground, no border, its words in `--ink-2` | beside the primary, or in a bar |
+| danger | filled with the *broken* hue, its words in `--ground` | only in a confirmation that destroys something. This is the one exception to *Red means broken* |
+| icon alone | a 32 px square, 44 on the phone, with no ground; it carries its name (`aria-label`) | a bar, a head |
+
+- **A button acts, a well receives.** A field is a well, 40 px high at least,
+  44 on the phone, its text at 16 px. A button is never drawn as one.
+- **A button that opens a list ends with a chevron**, 8 px from its edge.
+- **A button that cannot be used** loses its fill and takes a dashed border; its
+  words stay in `--ink-2`, never an opacity, and the reason stands beside it.
+- **A button at work** keeps its box and its width: an arc turns in the icon's
+  place.
+
+**A menu never touches its button.** It starts 8 px under it, right edges
+aligned, or left edges where the button starts its line; with no room below, it
+ends 8 px above. It is a list of rows to pick. A list that is its own bar
+unfolded is not a menu: it lies on the bar's line, with no gap.
+
+| Measure | Token | Value |
+|---|---|---|
+| from its button | `--menu-under` | 8 px |
+| its own margin, four sides | `--menu-pad` | 6 px |
+| a row | `--menu-item-pad` | 6 px, 8 at the sides; at least 36 px high, 48 on the phone; 2 px from the next |
+| an icon and its word | `--menu-item-gap` | 10 px |
+| a group's title | `--menu-group-pad` | 6 px above, 8 at the sides, 2 below; 13 px at 600 |
+| a foot or a note | `--menu-foot-margin` | 4 px above, 8 at the sides, 2 below |
+| the phone's sheet | `--menu-sheet-pad` | 6 px above, 12 at the sides, 14 below and the safe area |
+
+- It is as wide as its words, between 14 and 24rem, and a menu taller than its
+  room scrolls: a row never shrinks.
+- The tick or the icon has its column only where one row at least has one.
+- On the phone it is a sheet that rises from the foot: a grip, then its title.
+- ↓ on its button opens it on the first row, ↑ on the last. The arrows move,
+  Escape closes it and gives the focus back to the button.
+- Over a terminal's live text, it is opaque `--strip` under the glaze.
+
+## How a thing answers: one table (December 2026)
+
+A page writes none of this for itself. Each sign has its own shape, so that two
+of them can stand on one thing: **the pointer is a ground, the choice is a
+line, the keyboard is an outline.**
+
+One question decides whether a thing answers at all: does a plain click here do
+something? If it does, the hand and the effect come on the whole surface that
+takes the click. If not, neither comes.
+
+| State | On a row, a card, a tile | On a button | On a selector's cell |
+|---|---|---|---|
+| at rest | nothing added | nothing added | nothing added |
+| under the pointer | a veil, `--over-veil`: `--ink` at 8 % over its own ground. No border changes and nothing moves | its border in `--ink-2`; a quiet one or an icon alone takes `--strip` | its words in `--ink`, a thread in `--ink-2` |
+| pressed | the veil at 17 %, `--over-veil-pressed` | it shrinks to 97 %, but for an icon alone | nothing more |
+| chosen | a card: the border in `--ink-2` and the ground one step up; a mission's row: the border; a tile of Settings: the ground; in a list of names: the thread | · | the thread, in the place's ink |
+| open (its menu is on screen) | · | in a head, or an icon alone: the pointer's look stays | · |
+| the keyboard is on it | the ring | the ring | the ring, the thread 2 px clear of it |
+| not now | no veil and no hand | a dashed border, the reason beside it | its words in `--ink-2`, a dashed thread under the pointer |
+| at work | · | the box stays, an arc turns | · |
+
+- **One thing answers at a time.** Over a button that does something else inside
+  a row, the button answers and the row's veil leaves.
+- **Under the veil a state's word keeps its contrast**: it is mixed with the ink,
+  a quarter of ink under the pointer, 38 % while it is pressed. The row's edge
+  keeps the pure hue.
+- **A touch leaves nothing lit.** A pointer's look stands only where a pointer
+  can hover.
+- **An approval, a command or a request is held five seconds**, with its way
+  back in the same place. Nothing leaves before, and nothing moves meanwhile.
+- **A success leaves by itself after 8 seconds. A refusal stays until it is
+  closed**, and what was typed is kept.
+- **Time**: 120 ms for the pointer and the press (`--dur-quick`), 160 ms for a
+  change in place (`--dur-base`), 500 ms for a notice that leaves
+  (`--dur-fade`), all on `cubic-bezier(0.2, 0, 0, 1)`. Nothing bounces. Under
+  reduced motion they are 0.
+- **Under forced colours** the veil goes and a line says it, 3 px inside the
+  edge: 1 px of `CanvasText` under the pointer, 2 px pressed, `Highlight` when
+  it is chosen.
 
 ## Section heads and bands, the editorial rhythm (October 2026)
 
@@ -564,6 +770,10 @@ one title only (a decision's title in the console), Fraunces for the
 wordmark only, IBM Plex Mono as on the site. Counters are always tabular
 monospace.
 
+In the Studio, the machine face is for what one copies (a command, a path, an
+identifier) and for a number that stands alone, as a counter
+does. Words glued to a number take the text face, with tabular figures: « 1 sur 4 », « 24 sept. », « 12 min ».
+
 **No capitals and no tracking on a label, on any surface** (the Product
 Owner, 6 November 2026). No label, tag, chip, eyebrow, badge or navigation
 link is set in capitals, whether by `text-transform: uppercase`, by
@@ -602,6 +812,10 @@ Those values shipped in the Studio before they were written here; from this
 date they change here first, like every other token. On 22 December 2026 the
 Product Owner took Work off its plum ground and made anis its default ink.
 The Studio shipped it on 23 December, and this file follows.
+
+On 30 December 2026 this file took in what the Studio had settled since 25
+December: « Le fil », the buttons and the menus, the scale of spaces and the
+thresholds, the table of states, and one material for every window.
 
 ## Two languages, one skeleton
 
